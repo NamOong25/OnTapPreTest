@@ -1,0 +1,2876 @@
+[
+  {
+    "id": "bo-1",
+    "name": "[1] 50 CÂU PRETEST.docx",
+    "number": 1,
+    "source": "https://drive.google.com/file/d/13koivJfBy3z92Qaz4Ey7dkD4nWF6jSU-/view",
+    "questions": [
+      {
+        "id": "q01",
+        "number": 1,
+        "prompt": "In the same computer with many applications running at the same time, which of the following parameters is often used to distinguish applications from each other?",
+        "choices": [
+          "IP address",
+          "Domain name",
+          "Port",
+          "None of above"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q02",
+        "number": 2,
+        "prompt": "Enter your email address in the Bcc - Blind Carbon Copy field?",
+        "choices": [
+          "Send a copy of the email to the recipient, preventing other recipients from seeing this email address",
+          "Copy the email into a confidential copy for archiving",
+          "Send a copy of the email to the recipient, allowing all other recipients to see this email address"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q03",
+        "number": 3,
+        "prompt": "Which statement is true?",
+        "choices": [
+          "To use jQuery, you do not have to do anything. Most browser (Internet Explorer, Chrome, Firefox and Opera) have the jQuery library built in the browser.",
+          "To use jQuery, you can refer to a hosted jQuery at any website",
+          "To use jQuery, you can include jQuery from a CDN, like Google",
+          "To use jQuery, you must buy the jQuery library at www.jquery.com"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q04",
+        "number": 4,
+        "prompt": "What does the following code assign to y?",
+        "choices": [
+          "Will always assign 100 to y",
+          "Will always assign 50 to y",
+          "Will assign either 100 or 50 to y, based on the value of x",
+          "No conclusions can be drawn"
+        ],
+        "key": [
+          1
+        ],
+        "code": "Scanner sc = new Scanner(System.in);\nint x, y;\nSystem.out.println(\"Enter a number:\");\nx = sc.nextInt();\nif (x < 10 && x > 50)\n    y = 100;\nelse\n    y = 50;",
+        "note": "Không có x nào vừa nhỏ hơn 10 vừa lớn hơn 50."
+      },
+      {
+        "id": "q05",
+        "number": 5,
+        "prompt": "How do you declare a JavaScript variable?",
+        "choices": [
+          "v stdName;",
+          "variable stdName;",
+          "string stdName;",
+          "var stdName;"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q06",
+        "number": 6,
+        "prompt": "What language does Flutter framework use?",
+        "choices": [
+          "Flutter",
+          "Java",
+          "Groove",
+          "Dart"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q07",
+        "number": 7,
+        "prompt": "Which of the items listed below is not one of the software engineering layers?",
+        "choices": [
+          "Methods",
+          "Process",
+          "Manufacturing",
+          "Tools"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q08",
+        "number": 8,
+        "prompt": "If a project is halfway completed, its schedule performance index is 110 percent, and its cost performance index is 95 percent, how is it progressing?",
+        "choices": [
+          "It is ahead of schedule and under budget.",
+          "It is behind schedule and under budget.",
+          "It is behind schedule and over budget",
+          "It is ahead of schedule and over budget."
+        ],
+        "key": [
+          3
+        ],
+        "note": "SPI = 1,10 nên dự án đi trước tiến độ. CPI = 0,95 nên chi phí đang vượt ngân sách."
+      },
+      {
+        "id": "q09",
+        "number": 9,
+        "prompt": "Which HTML attribute is used to define inline styles?",
+        "choices": [
+          "styles",
+          "style",
+          "id",
+          "class"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q10",
+        "number": 10,
+        "prompt": "What does Cross-platform mobile development mean?",
+        "choices": [
+          "Progressive web apps",
+          "Rapid mobile app development",
+          "Hybrid mobile app development",
+          "The creation of software applications that are compatible with multiple mobile operating systems"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q11",
+        "number": 11,
+        "prompt": "If you are the leader of the group, which of the following can resolve conflicts in the group?",
+        "choices": [
+          "Meet the members directly to ask for the reason",
+          "All is correct",
+          "Ask a more reputable person to find out the cause and find a solution",
+          "Be willing to admit fault, if you are the one at fault."
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q12",
+        "number": 12,
+        "prompt": "RDS is a service provided by...",
+        "choices": [
+          "Google",
+          "IBM",
+          "AWS",
+          "Microsoft"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q13",
+        "number": 13,
+        "prompt": "A ______ is a deliverable-oriented grouping of the work involved in a project that defines its total scope.",
+        "choices": [
+          "WBS dictionary",
+          "WBS",
+          "work package",
+          "scope statement"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q14",
+        "number": 14,
+        "prompt": "In object-oriented programming, what does abstraction focus on?",
+        "choices": [
+          "Provides only the necessary characteristics of an object, hiding its complex details.",
+          "How subclasses inherit properties and methods from another class.",
+          "How to create an abstract class.",
+          "How to implement methods of a class."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q15",
+        "number": 15,
+        "prompt": "A servlet is a Java class that extends the:",
+        "choices": [
+          "Servlet class",
+          "HttpGenericServlet class",
+          "HttpServletRequest class",
+          "HttpServlet class"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q16",
+        "number": 16,
+        "prompt": "Inside which HTML element do we put the JavaScript?",
+        "choices": [
+          "<javascript>",
+          "<scripting>",
+          "<script>",
+          "<js>"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q17",
+        "number": 17,
+        "prompt": "When you implement a method that is defined in a superclass, you __________ the original method.",
+        "choices": [
+          "overload",
+          "call",
+          "override",
+          "copy"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q18",
+        "number": 18,
+        "prompt": "DynamoDB is a service provided by...",
+        "choices": [
+          "Microsoft",
+          "AWS",
+          "Oracle",
+          "IBM"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q19",
+        "number": 19,
+        "prompt": "Which of the following are valid identifiers?",
+        "choices": [
+          "#id",
+          "id.",
+          "-id",
+          "_id"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q20",
+        "number": 20,
+        "prompt": "What is the prefix when forwarding emails?",
+        "choices": [
+          "CC - Abbreviation for the word Carbon Copy",
+          "FW or FWD - Abbreviation for the word Forward",
+          "The title has not changed"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q21",
+        "number": 21,
+        "prompt": "A 'is a' relationship is the best description for:",
+        "choices": [
+          "Composition",
+          "Encapsulation",
+          "Inheritance",
+          "Aggregation"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q22",
+        "number": 22,
+        "prompt": "Data encapsulation mean?",
+        "choices": [
+          "Store data in a file so it can be read later",
+          "Store an object's data in the object's variables, and provide methods to access those object variables",
+          "Place all data in the program's code",
+          "Put some of the object's information into a repository so it can be accessed later"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q23",
+        "number": 23,
+        "prompt": "To organize elements into groups we use",
+        "choices": [
+          "Component",
+          "Class và interface",
+          "Package",
+          "Class"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q24",
+        "number": 24,
+        "prompt": "What is the output of the following application?",
+        "choices": [
+          "None of the above",
+          "9 Item : Main",
+          "8 Item : Main",
+          "8 Item : Shape",
+          "9 Item : Shape"
+        ],
+        "key": [
+          2
+        ],
+        "code": "class MyShape {\n    public int ratio = 8;\n    public String accelerate() {\n        return \"Item : Shape\";\n    }\n}\npublic class Main extends MyShape {\n    public int ratio = 9;\n    public String accelerate() {\n        return \"Item : Main\";\n    }\n    public static void main(String[] args) {\n        MyShape c = new Main();\n        System.out.println(c.ratio + \" \" + c.accelerate());\n    }\n}",
+        "note": "Trường ratio dùng kiểu khai báo MyShape. Phương thức accelerate() dùng triển khai của Main."
+      },
+      {
+        "id": "q25",
+        "number": 25,
+        "prompt": "What does Mobile First mean?",
+        "choices": [
+          "Hybrid mobile app development",
+          "Programming Language",
+          "Make web apps after mobile apps",
+          "Mobile first shifts the paradigm of a Web-site user experience"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q26",
+        "number": 26,
+        "prompt": "Which of the following is not part of the triple constraint of project management?",
+        "choices": [
+          "Meeting scope goals",
+          "Meeting time goals",
+          "Meeting communications goals",
+          "Meeting cost goals"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q27",
+        "number": 27,
+        "prompt": "What will the following code print?",
+        "choices": [
+          "It will print super and two",
+          "It will print one, two and super",
+          "It will print one, super and two",
+          "It will print two and super",
+          "None of the above"
+        ],
+        "key": [
+          0
+        ],
+        "code": "class BaseClass {\n    static { System.out.print(\"super \"); }\n}\nclass Class1 {\n    static { System.out.print(\"one \"); }\n}\nclass Class2 extends BaseClass {\n    static { System.out.print(\"two \"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Class1 cls1 = null;\n        Class2 cls2 = new Class2();\n    }\n}",
+        "note": "Khai báo biến tham chiếu Class1 với giá trị null không khởi tạo lớp. Khi tạo Class2, Java khởi tạo BaseClass trước."
+      },
+      {
+        "id": "q28",
+        "number": 28,
+        "prompt": "When everyone criticizes you, what is your reaction?",
+        "choices": [
+          "all are correct",
+          "Feeling very angry, because you hate being looked down on the most",
+          "Unmoved, you know what's right, no one can change your mind",
+          "The expression on your face is very happy because thanks to them you know what your flaws are"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q29",
+        "number": 29,
+        "prompt": "In Java, what is an anonymous class? When should we use anonymous class? (Choose all correct answers)",
+        "choices": [
+          "An anonymous class is a class without a name, declared and instantiated at the same time, so it should be used when it is used only once.",
+          "The anonymous class will be compiled with a name of the form \"EnclosingClass$n.class\", where \"n\" is a counter for anonymous classes in enclosing class",
+          "An anonymous class is a class without a name, declared and instantiated at the same time, so it should be used when it is used many times.",
+          "An anonymous class is a class without a name, declared inside another class, and used as a normal class."
+        ],
+        "key": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "q30",
+        "number": 30,
+        "prompt": "S3 in AWS is...",
+        "choices": [
+          "Shortly Storage Service",
+          "Super Storage Service",
+          "Simple Storage Service",
+          "Serialization Storage Service"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q31",
+        "number": 31,
+        "prompt": "In your opinion, which of the following factors will determine your success in the communication process?",
+        "choices": [
+          "Dexterity in handling communication situations",
+          "Degrees and qualifications",
+          "The message conveyed clearly",
+          "Effective listening skills",
+          "Social status"
+        ],
+        "key": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "q32",
+        "number": 32,
+        "prompt": "What Language is Used to Develop Android Apps?",
+        "choices": [
+          "Object C or Swift",
+          "JavaKotlin",
+          "Java or Dart",
+          "Groove-Python"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q33",
+        "number": 33,
+        "prompt": "In Java, what is the output of the following program?",
+        "choices": [
+          "Error at run time",
+          "Throws an exception",
+          "Class B",
+          "Error at compile time"
+        ],
+        "key": [
+          3
+        ],
+        "code": "// A.java\npackage p;\npublic class A {}\n\n// B.java\npackage p.sub;\npublic class B extends A {\n    public static void main(String[] args) {\n        System.out.println(\"Class B\");\n    }\n}",
+        "note": "Đề và các lựa chọn được đối chiếu với câu tương ứng trong bộ 2 vì file này chỉ lưu đáp án và giải thích. A nằm trong package p, còn B nằm trong p.sub. B cần import p.A hoặc dùng tên đầy đủ p.A."
+      },
+      {
+        "id": "q34",
+        "number": 34,
+        "prompt": "Where in an HTML document is the correct place to refer to an external style sheet?",
+        "choices": [
+          "At the end of the document",
+          "In the <body> section",
+          "Any where",
+          "In the <head> section"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q35",
+        "number": 35,
+        "prompt": "In Java, a class can inherit from how many other classes?",
+        "choices": [
+          "A class can inherit from many other classes",
+          "A class can inherit only from one another class",
+          "A class can inherit from many other classes but it has to be in the same package",
+          "A class cannot inherit from another class"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q36",
+        "number": 36,
+        "prompt": "The cyclomatic complexity metric provides the designer with information regarding the number of",
+        "choices": [
+          "errors in the program",
+          "independent logic paths in the program",
+          "statements in the program",
+          "cycles in the program"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q37",
+        "number": 37,
+        "prompt": "Which of the following is not a UML diagram?",
+        "choices": [
+          "Deployment diagram",
+          "Component diagram",
+          "State-chart diagram",
+          "Relationship diagram"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q38",
+        "number": 38,
+        "prompt": "In Java, a subclass of an abstract class may not implement the abstract methods of the parent class. So what is that subclass?",
+        "choices": [
+          "That subclass is a concrete class (not an abstract class)",
+          "That subclass is a final class",
+          "That subclass is an interface",
+          "That subclass is an abstract class."
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q39",
+        "number": 39,
+        "prompt": "Which of the following processes in Time Management that outputs include an activity list, activity attributes, a milestone list, and project management plan updates.",
+        "choices": [
+          "activity sequencing",
+          "planning schedule management",
+          "estimating activity resources",
+          "defining activities"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q40",
+        "number": 40,
+        "prompt": "What is the value of sum after executing this loop?",
+        "choices": [
+          "17",
+          "18",
+          "20",
+          "9"
+        ],
+        "key": [
+          1
+        ],
+        "code": "for (int i = 0, sum = 0; i < 10; i += 3)\n    sum += i;",
+        "note": "Đề và các lựa chọn được đối chiếu với câu tương ứng trong bộ 2 vì file này chỉ lưu đáp án và giải thích. Các giá trị i lần lượt là 0, 3, 6, 9. Tổng là 18."
+      },
+      {
+        "id": "q41",
+        "number": 41,
+        "prompt": "Which of the following guidelines should you follow to ensure successful communication?",
+        "choices": [
+          "Presented in a friendly manner.",
+          "Just thank your listeners when they ask questions.",
+          "Presented in a dignified manner.",
+          "Observe and listen to see if people are paying attention to the information you present."
+        ],
+        "key": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "q42",
+        "number": 42,
+        "prompt": "Which of the following is not one of the requirement classifications used in Quality Function Deployment (QFD)?",
+        "choices": [
+          "normal",
+          "exciting",
+          "Expected",
+          "mandatory"
+        ],
+        "key": [
+          3
+        ],
+        "note": "Theo cách phân loại trong tài liệu kỹ nghệ phần mềm, ba nhóm là normal, expected và exciting."
+      },
+      {
+        "id": "q43",
+        "number": 43,
+        "prompt": "What is Amazon S3?",
+        "choices": [
+          "Is an object storage service that offers industry-leading scalability, data availability, security, and performance.",
+          "Is storage hard drive that offers industry-leading scalability, data availability, security, and performance.",
+          "Is an object storage service that does not allow to industry-leading scalability, data availability, security, and performance.",
+          "Is a storage hard drive provided by AWS."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q44",
+        "number": 44,
+        "prompt": "To achieve consensus on decisions in a group, the group leader needs?",
+        "choices": [
+          "Decide for yourself in the direction you think is right",
+          "Everyone should be involved in the decision-making process",
+          "Each person gives an opinion or the pros and cons of a goal-based decision needing to reach a certain consensus."
+        ],
+        "key": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "q45",
+        "number": 45,
+        "prompt": "What conditions does the Client - Server model satisfy?",
+        "choices": [
+          "A server only serves the request of a client.",
+          "A client can serve multiple Servers. The connection to each server is handled by one thread",
+          "A client only serves the request of a server.",
+          "A server can serve multiple clients. The connection to each client is handled by one thread"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q46",
+        "number": 46,
+        "prompt": "To create an effective message, which of the following guidelines would you follow?",
+        "choices": [
+          "Use slang",
+          "Use confusing language",
+          "Use jargon and local words",
+          "Choose suitable words that are easy to understand"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q47",
+        "number": 47,
+        "prompt": "What numerical value does getNoOfStudents() return for this collection?",
+        "choices": [
+          "Number of students with math scores",
+          "Number of students returned is 4",
+          "The method is error, because of casting from long (8 bytes) to int (4 bytes)",
+          "Number of students with math scores greater than or equal to the average math score of all students"
+        ],
+        "key": [
+          1
+        ],
+        "code": "// Each row contains ID, name, and the math, physics, and chemistry scores.\nstudents.add(new Student(\"001\", \"John\", 8.0, 7.0, 6.0));\nstudents.add(new Student(\"002\", \"Peter\", 7.5, 6.0, 5.0));\nstudents.add(new Student(\"003\", \"Mary\", 3.0, 4.0, 4.0));\nstudents.add(new Student(\"004\", \"Jane\", 9.0, 7.0, 6.0));\nstudents.add(new Student(\"005\", \"Henry\", 4.0, 3.0, 2.0));\nstudents.add(new Student(\"006\", \"Paul\", 3.0, 3.5, 4.0));\nstudents.add(new Student(\"007\", \"Adam\", 8.0, 5.5, 6.5));\n\npublic int getNoOfStudents() {\n    double temp = students.stream()\n        .mapToDouble(sv -> sv.getMath())\n        .average().getAsDouble();\n    return (int) students.stream()\n        .filter(st -> st.getMath() >= temp).count();\n}",
+        "note": "Có 4 sinh viên có điểm toán lớn hơn hoặc bằng điểm trung bình. Hai bộ đề đánh dấu hai cách diễn đạt khác nhau cho cùng kết quả."
+      },
+      {
+        "id": "q48",
+        "number": 48,
+        "prompt": "In Java (from jdk 1.8+), what is a static method in an interface? (Choose all correct answers)",
+        "choices": [
+          "A static method in an interface is a method that has been implemented explicitly.",
+          "A static method in an interface has the static keyword.",
+          "Subclasses cannot override a static method in an interface.",
+          "Subclasses can override a static method in an interface."
+        ],
+        "key": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "q49",
+        "number": 49,
+        "prompt": "Which of the following mindsets will always help you be more successful in your communication?",
+        "choices": [
+          "See what other people do wrong so that I can avoid",
+          "Always look at others with a positive eye",
+          "Always see what I can learn from others and how I will communicate to be better",
+          "Let's simplify the problem"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q50",
+        "number": 50,
+        "prompt": "How many ways to access Amazon EC2?",
+        "choices": [
+          "2",
+          "4",
+          "3",
+          "1"
+        ],
+        "key": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bo-2",
+    "name": "[2] 52 CÂU PRETEST.docx",
+    "number": 2,
+    "source": "https://drive.google.com/file/d/1Qy7xdmYZTF9RmzPHSFgpCz3t9snEgvKH/view",
+    "questions": [
+      {
+        "id": "q01",
+        "number": 1,
+        "prompt": "Which of the following is not part of the triple constraint of project management?",
+        "choices": [
+          "Meeting cost goals",
+          "Meeting scope goals",
+          "Meeting communications goals",
+          "Meeting time goals"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q02",
+        "number": 2,
+        "prompt": "In Socket TCP programming, when you want to receive data from the Client sent to the Server through the input stream (InputStream), which method to use?",
+        "choices": [
+          "send()",
+          "receive()",
+          "write()",
+          "read()"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q03",
+        "number": 3,
+        "prompt": "Enter your email address in the Bcc - Blind Carbon Copy field?",
+        "choices": [
+          "Send a copy of the email to the recipient, allowing all other recipients to see this email address",
+          "Send a copy of the email to the recipient, preventing other recipients from seeing this email address",
+          "Copy the email into a confidential copy for archiving"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q04",
+        "number": 4,
+        "prompt": "________ is the application of knowledge, skills, tools, and techniques to project activities to meet project requirements.",
+        "choices": [
+          "Project portfolio management",
+          "Project management",
+          "Program management",
+          "Requirements management"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q05",
+        "number": 5,
+        "prompt": "What is the resulting value of b?",
+        "choices": [
+          "180",
+          "330",
+          "300",
+          "130"
+        ],
+        "key": [
+          2
+        ],
+        "code": "int a = 10, b = 20, c;\nb *= a + 5;",
+        "note": "b = 20 × (10 + 5) = 300. File đánh dấu cả 330 và 300 bằng hai màu."
+      },
+      {
+        "id": "q06",
+        "number": 6,
+        "prompt": "In Java, what is the output of the following program?",
+        "choices": [
+          "Error at run time",
+          "Throws an exception",
+          "Class B",
+          "Error at compile time"
+        ],
+        "key": [
+          3
+        ],
+        "code": "// A.java\npackage p;\npublic class A {}\n\n// B.java\npackage p.sub;\npublic class B extends A {\n    public static void main(String[] args) {\n        System.out.println(\"Class B\");\n    }\n}",
+        "note": "A nằm trong package p, còn B nằm trong p.sub. B cần import p.A hoặc dùng tên đầy đủ p.A."
+      },
+      {
+        "id": "q07",
+        "number": 7,
+        "prompt": "What will the following code print?",
+        "choices": [
+          "It will print super and two",
+          "It will print two and super",
+          "It will print one, two and super",
+          "None of the above",
+          "It will print one, super and two"
+        ],
+        "key": [
+          0
+        ],
+        "code": "class BaseClass {\n    static { System.out.print(\"super \"); }\n}\nclass Class1 {\n    static { System.out.print(\"one \"); }\n}\nclass Class2 extends BaseClass {\n    static { System.out.print(\"two \"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Class1 cls1 = null;\n        Class2 cls2 = new Class2();\n    }\n}",
+        "note": "Khai báo biến tham chiếu Class1 với giá trị null không khởi tạo lớp. Khi tạo Class2, Java khởi tạo BaseClass trước."
+      },
+      {
+        "id": "q08",
+        "number": 8,
+        "prompt": "What is the value of sum after executing this loop?",
+        "choices": [
+          "17",
+          "9",
+          "20",
+          "18"
+        ],
+        "key": [
+          3
+        ],
+        "code": "for (int i = 0, sum = 0; i < 10; i += 3)\n    sum += i;",
+        "note": "Các giá trị i lần lượt là 0, 3, 6, 9. Tổng là 18."
+      },
+      {
+        "id": "q09",
+        "number": 9,
+        "prompt": "What will the following code print when compiled and run?",
+        "choices": [
+          "It will throw an IndexOutOfBoundsException at run time.",
+          "bbb",
+          "It will not compile.",
+          "null",
+          "It will throw a NullPointerException at run time."
+        ],
+        "key": [
+          0
+        ],
+        "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ArrayList<String> arr = new ArrayList<>();\n        arr.add(\"aaa\");\n        arr.add(\"bbb\");\n        System.out.println(arr.get(arr.size()));\n    }\n}",
+        "note": "Danh sách có 2 phần tử, với chỉ số hợp lệ 0 và 1. arr.get(arr.size()) truy cập chỉ số 2."
+      },
+      {
+        "id": "q10",
+        "number": 10,
+        "prompt": "What does getNoOfStudents() count for the given students?",
+        "choices": [
+          "The method is error, because of casting from long (8 bytes) to int (4 bytes)",
+          "Number of students returned is 4.",
+          "Number of students with math scores greater than or equal to the average math score of all students.",
+          "Number of students with math scores."
+        ],
+        "key": [
+          2
+        ],
+        "code": "// Each row contains ID, name, and the math, physics, and chemistry scores.\nstudents.add(new Student(\"001\", \"John\", 8.0, 7.0, 6.0));\nstudents.add(new Student(\"002\", \"Peter\", 7.5, 6.0, 5.0));\nstudents.add(new Student(\"003\", \"Mary\", 3.0, 4.0, 4.0));\nstudents.add(new Student(\"004\", \"Jane\", 9.0, 7.0, 6.0));\nstudents.add(new Student(\"005\", \"Henry\", 4.0, 3.0, 2.0));\nstudents.add(new Student(\"006\", \"Paul\", 3.0, 3.5, 4.0));\nstudents.add(new Student(\"007\", \"Adam\", 8.0, 5.5, 6.5));\n\npublic int getNoOfStudents() {\n    double temp = students.stream()\n        .mapToDouble(sv -> sv.getMath())\n        .average().getAsDouble();\n    return (int) students.stream()\n        .filter(st -> st.getMath() >= temp).count();\n}",
+        "note": "Có 4 sinh viên có điểm toán lớn hơn hoặc bằng điểm trung bình. Hai bộ đề đánh dấu hai cách diễn đạt khác nhau cho cùng kết quả."
+      },
+      {
+        "id": "q11",
+        "number": 11,
+        "prompt": "What will this Java program print?",
+        "choices": [
+          "Exception1 Finally",
+          "Exception Finally",
+          "Exception1 Exception Finally",
+          "Finally"
+        ],
+        "key": [
+          0
+        ],
+        "code": "class MyException1 extends Exception {}\nclass MyException2 extends MyException1 {}\n\npublic class MyApp {\n    public static void main(String[] args) {\n        try {\n            throw new MyException2();\n        } catch (MyException1 e) {\n            System.out.println(\"Exception1\");\n        } catch (Exception e) {\n            System.out.println(\"Exception\");\n        } finally {\n            System.out.println(\"Finally\");\n        }\n    }\n}",
+        "note": "MyException2 được bắt bởi catch(MyException1 e), sau đó khối finally chạy."
+      },
+      {
+        "id": "q12",
+        "number": 12,
+        "prompt": "A statement for a constructor that invokes the no-args, default constructor in its superclass is:",
+        "choices": [
+          "super();",
+          "this",
+          "descendent classes can not call constructors of their superclass.",
+          "this.constructor();"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q13",
+        "number": 13,
+        "prompt": "What language does Flutter framework use?",
+        "choices": [
+          "Java",
+          "Dart",
+          "Flutter",
+          "Groove"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q14",
+        "number": 14,
+        "prompt": "What will the following code print when compiled and run?",
+        "choices": [
+          "null",
+          "It will throw an IndexOutOfBoundsException at run time.",
+          "It will not compile.",
+          "It will throw a NullPointerException at run time.",
+          "bbb"
+        ],
+        "key": [
+          1
+        ],
+        "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ArrayList<String> arr = new ArrayList<>();\n        arr.add(\"aaa\");\n        arr.add(\"bbb\");\n        System.out.println(arr.get(arr.size()));\n    }\n}",
+        "note": "Danh sách có 2 phần tử, với chỉ số hợp lệ 0 và 1. arr.get(arr.size()) truy cập chỉ số 2."
+      },
+      {
+        "id": "q15",
+        "number": 15,
+        "prompt": "How to suspend the current thread for the specified amount of time?",
+        "choices": [
+          "Use stop(long millis) method",
+          "Use yield(long millis) method",
+          "Use join(long millis) method",
+          "Use the sleep(long millis) method"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q16",
+        "number": 16,
+        "prompt": "In Java, what is the default method in an interface? (Choose all correct answers)",
+        "choices": [
+          "A default method in an interface is a method that has been implemented explicitly(rõ ràng).",
+          "Subclasses can override a default method in an interface.",
+          "A default method in an interface has the default keyword.",
+          "Subclasses cannot override a static method in an interface."
+        ],
+        "key": [
+          0,
+          1,
+          2
+        ],
+        "note": "Default method có phần thân, dùng từ khóa default và có thể được ghi đè. Lựa chọn D nói về static method."
+      },
+      {
+        "id": "q17",
+        "number": 17,
+        "prompt": "How many ways to access Amazon EC2(Elastic Compute Cloud)?",
+        "choices": [
+          "1",
+          "3",
+          "2",
+          "4"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q18",
+        "number": 18,
+        "prompt": "Which of the following procedures describes the most effective method of communicating conflict resolution when two of your colleagues are in conflict?",
+        "choices": [
+          "Listen – Ask questions to gather information – Offer solutions",
+          "Ask a question – Give a solution – Thanks",
+          "Ask questions – Listen – Provide solutions",
+          "Invite to sit – Listen – Offer solutions",
+          "Split – Drink water – Listen – Ask questions – Offer solutions"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q19",
+        "number": 19,
+        "prompt": "Which HTML attribute is used to define inline styles?",
+        "choices": [
+          "class",
+          "style",
+          "id",
+          "styles"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q20",
+        "number": 20,
+        "prompt": "What is Flutter framework?",
+        "choices": [
+          "Web Framework",
+          "Programming Language",
+          "Javascript Framework",
+          "Mobile UI Framework"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q21",
+        "number": 21,
+        "prompt": "DynamoDB is a service provided by...",
+        "choices": [
+          "IBM",
+          "Microsoft",
+          "Oracle",
+          "AWS (Amazone Web Services)"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q22",
+        "number": 22,
+        "prompt": "What does Mobile First mean?",
+        "choices": [
+          "Make web apps after mobile apps",
+          "Programming Language",
+          "Hybrid mobile app development",
+          "Mobile first shifts the paradigm of a Web-site user experience"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q23",
+        "number": 23,
+        "prompt": "__________ refer(s) to all the work involved in creating the products of the project and the processes used to create them.",
+        "choices": [
+          "Milestones",
+          "Scope",
+          "Product development",
+          "Deliverables"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q24",
+        "number": 24,
+        "prompt": "Which framework to develop Hybrid App?",
+        "choices": [
+          "Flutter",
+          "React Native",
+          "All of above",
+          "NativeScript"
+        ],
+        "key": [
+          2
+        ],
+        "note": "Bộ 2 đánh dấu All of above. Hai bộ cuối đánh dấu Flutter cho câu tương tự."
+      },
+      {
+        "id": "q25",
+        "number": 25,
+        "prompt": "What is wrong with this code?",
+        "choices": [
+          "You can't declare and initialize a variable in the same line of code",
+          "The value of j is not initialized",
+          "You can't initialize the variable i to 100",
+          "Nothing is wrong"
+        ],
+        "key": [
+          1
+        ],
+        "code": "int i, j, sum;\ni = 100;\nsum = i + j;"
+      },
+      {
+        "id": "q26",
+        "number": 26,
+        "prompt": "What are the print methods in the following code called, and what is printed?",
+        "choices": [
+          "Method overloading. Prints print, then print a.",
+          "Method overriding. Prints print, then print a.",
+          "Method overloading. Prints only print a.",
+          "Method overriding. The code does not compile."
+        ],
+        "key": [
+          0
+        ],
+        "code": "public class Main {\n    public static void main(String[] args) {\n        Main m = new Main();\n        m.print();\n        m.print('a');\n    }\n\n    void print() {\n        System.out.println(\"print\");\n    }\n\n    void print(char a) {\n        System.out.println(\"print \" + a);\n    }\n}",
+        "note": "Ảnh chỉ hiển thị trọn vẹn lựa chọn A. Các lựa chọn còn lại được bổ sung để luyện tập."
+      },
+      {
+        "id": "q27",
+        "number": 27,
+        "prompt": "Amazon EC2 provides the following feature:",
+        "choices": [
+          "Provide only one type of database management system for the server",
+          "Provide only one type of operating system for the server",
+          "Virtual computing environments, known as instances",
+          "Provide only one physical hard drive per instance"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q28",
+        "number": 28,
+        "prompt": "What is DynamoDB?",
+        "choices": [
+          "Is a relational database.",
+          "Is a hosted NoSQL database.",
+          "Is an API that connects data between a programming language and database.",
+          "Is a storage service provided by AWS."
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q29",
+        "number": 29,
+        "prompt": "In Java, a subclass of an abstract class may not implement the abstract methods of the parent class. So what is that subclass?",
+        "choices": [
+          "That subclass is a final class.",
+          "That subclass is an interface.",
+          "That subclass is an abstract class.",
+          "That subclass is a concrete class (not an abstract class)."
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q30",
+        "number": 30,
+        "prompt": "In Java, can an interface inherit from another interface?",
+        "choices": [
+          "An interface can inherit only from one another interface.",
+          "An interface cannot inherit from another interface.",
+          "An interface can inherit from more than one interface.",
+          "An interface can inherit from more than one interface but it has to be in the same package."
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q31",
+        "number": 31,
+        "prompt": "A is a relationship is the best description for:",
+        "choices": [
+          "Composition.",
+          "Inheritance.",
+          "Aggregation.",
+          "Encapsulation."
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q32",
+        "number": 32,
+        "prompt": "Given the following code, what is the resulting value of b?",
+        "choices": [
+          "300.",
+          "130.",
+          "180.",
+          "330."
+        ],
+        "key": [
+          0
+        ],
+        "code": "int a = 10, b = 20, c;\nb *= a + 5;"
+      },
+      {
+        "id": "q33",
+        "number": 33,
+        "prompt": "What Language is Used to Develop Android Apps?",
+        "choices": [
+          "Java or Dart.",
+          "Object C or Swift.",
+          "Java-Kotlin.",
+          "Groove-Python."
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q34",
+        "number": 34,
+        "prompt": "To organize elements into groups we use",
+        "choices": [
+          "Package",
+          "Class va interface",
+          "Class",
+          "Component"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q35",
+        "number": 35,
+        "prompt": "When you implement a method that is defined in a superclass, you ______ the original method.",
+        "choices": [
+          "override",
+          "call",
+          "overload",
+          "copy"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q36",
+        "number": 36,
+        "prompt": "What is the difference between thread and Task?",
+        "choices": [
+          "At a time, a thread can execute many tasks.",
+          "Thread is not allowed to access the shared data of other threads in the same process.",
+          "A thread is the flow of execution, from beginning to end, of a task. Task is an object that represents some work that needs to be done.",
+          "In a program there must be at least one task, but there may be no threads (in the classical programming model)."
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q37",
+        "number": 37,
+        "prompt": "In general, you should use the Post method instead of the Get method when",
+        "choices": [
+          "The request writes data to the server",
+          "The request reads data from the server",
+          "When you're transferring 4 KB or less of data",
+          "You want users to be able to include parameters in their bookmarks"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q38",
+        "number": 38,
+        "prompt": "When writing an email, you should ... Choose 2 answers.",
+        "choices": [
+          "State your requirements (if any) in the letter.",
+          "Always specify the purpose of the message in the \"Subject\" field.",
+          "Present it comfortably as e-mail is not a formal form of business correspondence.",
+          "Use a different style and tone of voice than the recipient, never imitate their style"
+        ],
+        "key": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "q39",
+        "number": 39,
+        "prompt": "In the same computer with many applications running at the same time, which of the following parameters is often used to distinguish applications from each other?",
+        "choices": [
+          "Domain name",
+          "Port",
+          "IP address",
+          "None of above"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q40",
+        "number": 40,
+        "prompt": "In your opinion, which of the following factors will determine your success in the communication process?",
+        "choices": [
+          "The message conveyed(Truyền đạt) clearly",
+          "Dexterity(Khéo léo) in handling communication situations",
+          "Effective listening skills",
+          "Degrees and qualifications",
+          "Social status"
+        ],
+        "key": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "q41",
+        "number": 41,
+        "prompt": "Cloud Platform (GCP) is a cloud computing service provided by...",
+        "choices": [
+          "Microsoft",
+          "IBM",
+          "AWS",
+          "Google"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q42",
+        "number": 42,
+        "prompt": "It's likely that the process model of preference for most software teams as we move into the 21st century will be",
+        "choices": [
+          "Formal models",
+          "Spiral models",
+          "Agile, incremental models",
+          "Linear sequential models"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q43",
+        "number": 43,
+        "prompt": "Which of the following processes in Time Management that outputs include an activity list, activity attributes, a milestone list, and project management plan updates.",
+        "choices": [
+          "activity sequencing",
+          "defining activities",
+          "planning schedule management",
+          "estimating activity resources"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q44",
+        "number": 44,
+        "prompt": "Enter your email address in the Cc - Carbon Copy section for what?",
+        "choices": [
+          "Copy email into carbon paper for archiving",
+          "Send a copy of the email to the recipient, allowing all other recipients to see this recipient's email address",
+          "Send a copy of the email to the recipient, not allowing other recipients to see this recipient's email address"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q45",
+        "number": 45,
+        "prompt": "In Java, what is the output of the following program?",
+        "choices": [
+          "Error at run time",
+          "Throws an exception",
+          "Class B",
+          "Error at compile time"
+        ],
+        "key": [
+          3
+        ],
+        "code": "// A.java\npackage p;\npublic class A {}\n\n// B.java\npackage p.sub;\npublic class B extends A {\n    public static void main(String[] args) {\n        System.out.println(\"Class B\");\n    }\n}",
+        "note": "A nằm trong package p, còn B nằm trong p.sub. B cần import p.A hoặc dùng tên đầy đủ p.A."
+      },
+      {
+        "id": "q46",
+        "number": 46,
+        "prompt": "What is React Native?",
+        "choices": [
+          "Programming Language",
+          "Javascript Framework",
+          "Web Framework",
+          "Database name"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q47",
+        "number": 47,
+        "prompt": "What will the following code print?",
+        "choices": [
+          "It will print super and two",
+          "It will print two and super",
+          "It will print one, two and super",
+          "None of the above",
+          "It will print one, super and two"
+        ],
+        "key": [
+          0
+        ],
+        "code": "class BaseClass {\n    static { System.out.print(\"super \"); }\n}\nclass Class1 {\n    static { System.out.print(\"one \"); }\n}\nclass Class2 extends BaseClass {\n    static { System.out.print(\"two \"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Class1 cls1 = null;\n        Class2 cls2 = new Class2();\n    }\n}",
+        "note": "Khai báo biến tham chiếu Class1 với giá trị null không khởi tạo lớp. Khi tạo Class2, Java khởi tạo BaseClass trước."
+      },
+      {
+        "id": "q48",
+        "number": 48,
+        "prompt": "In Java, what is an anonymous class? When should we use anonymous class? (Choose all correct answers)",
+        "choices": [
+          "The anonymous class will be compiled with a name of the form \"EnclosingClass$n.class\", where \"n\" is a counter for anonymous classes in enclosing class",
+          "An anonymous class is a class without a name, declared and instantiated(khởi tạo) at the same time, so it should be used when it is used only once",
+          "An anonymous class is a class without a name, declared and instantiated at the same time, so it should be used when it is used many times",
+          "An anonymous class is a class without a name, declared inside another class, and used as a normal class"
+        ],
+        "key": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "q49",
+        "number": 49,
+        "prompt": "Which language to develop Native Mobile App?",
+        "choices": [
+          "Python",
+          "Java, Object-C, Swift",
+          "Javascript",
+          "Typescript"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q50",
+        "number": 50,
+        "prompt": "What is the value of sum after executing this loop:",
+        "choices": [
+          "17",
+          "9",
+          "20",
+          "18"
+        ],
+        "key": [
+          3
+        ],
+        "code": "for (int i = 0, sum = 0; i < 10; i += 3)\n    sum += i;",
+        "note": "Các giá trị i lần lượt là 0, 3, 6, 9. Tổng là 18."
+      },
+      {
+        "id": "q51",
+        "number": 51,
+        "prompt": "To create an effective message, which of the following guidelines would you follow?",
+        "choices": [
+          "Choose suitable words that are easy to understand",
+          "Use jargon(biệt ngữ) and local words",
+          "Use confusing language",
+          "Use slang(lóng)"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q52",
+        "number": 52,
+        "prompt": "Scope ______ is often achieved by a customer inspection and then sign-off on key deliverables.",
+        "choices": [
+          "Validation",
+          "close-out",
+          "Completion",
+          "Acceptance"
+        ],
+        "key": [
+          0
+        ],
+        "note": "Việc khách hàng kiểm tra và chính thức chấp thuận sản phẩm bàn giao thuộc quy trình Validate Scope. File đánh dấu Acceptance."
+      }
+    ]
+  },
+  {
+    "id": "bo-3",
+    "name": "[3] 48 CÂU PRETEST.docx",
+    "number": 3,
+    "source": "https://drive.google.com/file/d/1yu63kVhyLwIO4H1FpCUqJjLcyXeLmyWK/view",
+    "questions": [
+      {
+        "id": "q01",
+        "number": 1,
+        "prompt": "Which of the items listed below is not one of the software engineering layers?",
+        "choices": [
+          "Manufacturing",
+          "Tools",
+          "Methods",
+          "Process"
+        ],
+        "key": [
+          0
+        ],
+        "code": "┌────────────────────┐\n│      Process       │\n├────────────────────┤\n│      Methods       │\n├────────────────────┤\n│      Tools         │\n├────────────────────┤\n│  Quality Focus     │\n└────────────────────┘"
+      },
+      {
+        "id": "q02",
+        "number": 2,
+        "prompt": "A servlet is a Java class that extends the:",
+        "choices": [
+          "HttpGenericServlet class",
+          "HttpServletRequest class",
+          "Servlet class",
+          "HttpServlet class"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q03",
+        "number": 3,
+        "prompt": "Usability questionnaires are most meaningful to the interface designers when completed by.",
+        "choices": [
+          "customers",
+          "experienced programmers",
+          "product users",
+          "project managers"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q05",
+        "number": 5,
+        "prompt": "Enter your email address in the Cc - Carbon Copy section for what?",
+        "choices": [
+          "Send a copy of the email to the recipient, not allowing other recipients to see this recipient's email address",
+          "Send a copy of the email to the recipient, allowing all other recipients to see this recipient's email address",
+          "Copy email into carbon paper for archiving"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q06",
+        "number": 6,
+        "prompt": "To achieve consensus on decisions in a group, the group leader needs?",
+        "choices": [
+          "Everyone should be involved in the decision-making process",
+          "Each person gives an opinion or the pros and cons of a goal-based decision needing to reach a certain consensus.",
+          "Decide for yourself in the direction you think is right"
+        ],
+        "key": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "q07",
+        "number": 7,
+        "prompt": "What is Flutter framework?",
+        "choices": [
+          "Web Framework",
+          "Javascript Framework",
+          "Programming Language",
+          "Mobile UI Framework"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q08",
+        "number": 8,
+        "prompt": "To organize elements into groups we use",
+        "choices": [
+          "Package",
+          "Component",
+          "Class and interface",
+          "Class"
+        ],
+        "key": [
+          0
+        ],
+        "note": "File chỉ ghi đáp án Package. Các lựa chọn còn lại được lấy từ câu tương ứng ở bộ 1."
+      },
+      {
+        "id": "q09",
+        "number": 9,
+        "prompt": "What is wrong with this sequence of code?",
+        "choices": [
+          "Nothing is wrong",
+          "A variable must be declared before it can be used",
+          "\"total\" is a reserved word",
+          "Runtime error"
+        ],
+        "key": [
+          1
+        ],
+        "code": "total = 100;\nint total;"
+      },
+      {
+        "id": "q10",
+        "number": 10,
+        "prompt": "Choose the correct HTML element to define important(strong, bold) text?",
+        "choices": [
+          "<a>",
+          "<i>",
+          "<b>",
+          "<h1>"
+        ],
+        "key": [
+          2
+        ],
+        "note": "Đề gốc chọn <b> trong các lựa chọn có sẵn. Trong HTML, <strong> mới biểu thị tầm quan trọng về ngữ nghĩa."
+      },
+      {
+        "id": "q11",
+        "number": 11,
+        "prompt": "Which of the following mindsets will always help you be more successful in your communication?",
+        "choices": [
+          "Always see what I can learn from others and how I will communicate to be better",
+          "Let's simplify the problem",
+          "Always look at others with a positive eye",
+          "See what other people do wrong so that I can avoid"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q12",
+        "number": 12,
+        "prompt": "S3 in AWS is...",
+        "choices": [
+          "Serialization Storage Service",
+          "Simple Storage Service",
+          "Shortly Storage Service",
+          "Super Storage Service"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q13",
+        "number": 13,
+        "prompt": "Inheritance is also known as:",
+        "choices": [
+          "Stereotyping",
+          "Association",
+          "Polymorphism",
+          "Generalization"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q14",
+        "number": 14,
+        "prompt": "Where in an HTML document is the correct place to refer to an external style sheet?",
+        "choices": [
+          "In the <head> section",
+          "In the <body> section",
+          "Any where",
+          "At the end of the document"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q15",
+        "number": 15,
+        "prompt": "If you are the leader of the group, which of the following can resolve conflicts in the group?",
+        "choices": [
+          "Ask a more reputable person to find out the cause and find a solution",
+          "All is correct",
+          "Be willing to admit fault, if you are the one at fault.",
+          "Meet the members directly to ask for the reason"
+        ],
+        "key": [
+          2
+        ],
+        "note": "Bộ 3 đánh dấu cách xử lý khi mình có lỗi. Bộ 1 chọn All is correct cho câu tương tự."
+      },
+      {
+        "id": "q16",
+        "number": 16,
+        "prompt": "Which of following are advantages of using LOC (lines of code) as a size-oriented metric?",
+        "choices": [
+          "LOC is easily computed.",
+          "LOC can be computed before a design is completed.",
+          "LOC is a language dependent measure.",
+          "LOC is a language independent measure."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q17",
+        "number": 17,
+        "prompt": "____________ is a network diagramming technique used to predict total project duration.",
+        "choices": [
+          "Critical path method",
+          "A Gantt chart",
+          "PERT",
+          "Crashing"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q18",
+        "number": 18,
+        "prompt": "Which of the following processes in Time Management that outputs include an activity list, activity attributes, a milestone list, and project management plan updates.",
+        "choices": [
+          "planning schedule management",
+          "activity sequencing",
+          "estimating activity resources",
+          "defining activities"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q19",
+        "number": 19,
+        "prompt": "Which of the following guidelines should you follow to ensure successful communication?",
+        "choices": [
+          "Just thank your listeners when they ask questions.",
+          "Observe and listen to see if people are paying attention to the information you present.",
+          "Presented in a dignified(trang trọng) manner.",
+          "Presented in a friendly manner."
+        ],
+        "key": [
+          1,
+          2
+        ],
+        "note": "Bộ 3 đánh dấu cách trình bày trang trọng và quan sát người nghe. Bộ 1 dùng cách trình bày thân thiện cùng với quan sát người nghe."
+      },
+      {
+        "id": "q20",
+        "number": 20,
+        "prompt": "What is Amazon S3? (Simple Storage Service)",
+        "choices": [
+          "Is an object storage service that offers industry-leading scalability, data availability, security, and performance.",
+          "Is a storage hard drive provided by AWS.",
+          "Is an object storage service that does not allow to industry-leading scalability, data availability, security, and performance.",
+          "Is storage hard drive that offers industry-leading scalability, data availability, security, and performance."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q21",
+        "number": 21,
+        "prompt": "In general, you should use the Post method instead of the Get method when",
+        "choices": [
+          "When you're transferring 4 KB or less of data",
+          "The request writes data to the server",
+          "You want users to be able to include parameters in their bookmarks",
+          "The request reads data from the server"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q22",
+        "number": 22,
+        "prompt": "Which of the following is not one of the requirement classifications used in Quality Function Deployment (QFD)?",
+        "choices": [
+          "expected",
+          "exciting",
+          "mandatory",
+          "normal"
+        ],
+        "key": [
+          2
+        ],
+        "note": "Theo cách phân loại trong tài liệu kỹ nghệ phần mềm, ba nhóm là normal, expected và exciting. File đánh dấu hai đáp án khác nhau."
+      },
+      {
+        "id": "q23",
+        "number": 23,
+        "prompt": "If x is an integer, the expression (x > 0) ? 1 : ((x == 0) ? 0 : -1)",
+        "choices": [
+          "Has the value 1 if x is greater than 0",
+          "Has the value 0 if x is equal to 0",
+          "All of the above",
+          "Has the value -1 if x is less than 0"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q24",
+        "number": 24,
+        "prompt": "Data encapsulation means",
+        "choices": [
+          "Putting all the data inside the program code",
+          "Archiving data to a file so it can later be read back in",
+          "Storing an object's data in its instance variables with access through its methods",
+          "Putting some information in a time capsule and burying it in your backyard"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q25",
+        "number": 25,
+        "prompt": "Which HTML attribute is used to define inline styles?",
+        "choices": [
+          "class",
+          "styles",
+          "id",
+          "style"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q26",
+        "number": 26,
+        "prompt": "When everyone criticizes you, what is your reaction?",
+        "choices": [
+          "all are correct",
+          "Feeling very angry, because you hate being looked down on the most",
+          "Unmoved, you know what's right, no one can change your mind",
+          "The expression on your face is very happy because thanks to them you know what your flaws are"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q27",
+        "number": 27,
+        "prompt": "In your opinion, what is the sitting position that shows you are a professional listener?",
+        "choices": [
+          "Eyes looking straight, hands on the table",
+          "Eyes looking straight, body leaning forward",
+          "Eyes looking straight, back against the chair, legs crossed",
+          "Eyes looking straight, body facing forward, hands resting on the table, head nodding according to the story"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q28",
+        "number": 28,
+        "prompt": "What is wrong with this code?",
+        "choices": [
+          "You can't declare and initialize a variable in the same line of code",
+          "The value of j is not initialized",
+          "Nothing is wrong",
+          "You can't initialize the variable i to 100"
+        ],
+        "key": [
+          1
+        ],
+        "code": "int i, j, sum;\ni= 100;\nsum = i + j;",
+        "note": "Biến j đã được khai báo nhưng chưa được gán giá trị trước khi tính tổng."
+      },
+      {
+        "id": "q29",
+        "number": 29,
+        "prompt": "Socket Programming: What are major differences between UDP and TCP protocols?",
+        "choices": [
+          "TCP is best for speed demanding applications; UDP is best for applications that require reliability.",
+          "TCP ensures that data arrives exactly as it was sent; UDP does not guarantee data transfer, packets may be lost.",
+          "TCP is faster than UDP, because TCP has good control over error checking of data streams, tracking data packets.",
+          "UDP is faster than TCP, because UDP does not provide error checking and does not control the flow of data."
+        ],
+        "key": [
+          1
+        ],
+        "note": "TCP cung cấp cơ chế truyền tin cậy và có thứ tự. UDP không bảo đảm gói tin đến nơi hoặc đến đúng thứ tự."
+      },
+      {
+        "id": "q30",
+        "number": 30,
+        "prompt": "The cyclomatic complexity metric provides the designer with information regarding the number of.",
+        "choices": [
+          "statements in the program",
+          "errors in the program",
+          "independent logic paths in the program",
+          "cycles in the program"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q31",
+        "number": 31,
+        "prompt": "What is the value of sum after executing this loop:",
+        "choices": [
+          "17",
+          "18",
+          "20",
+          "9"
+        ],
+        "key": [
+          1
+        ],
+        "code": "for (int i = 0, sum = 0; i < 10; i += 3)\n    sum += i;",
+        "note": "Các giá trị i lần lượt là 0, 3, 6, 9. Tổng là 18. Đoạn mã được đối chiếu với câu tương ứng ở bộ 2."
+      },
+      {
+        "id": "q32",
+        "number": 32,
+        "prompt": "Which framework to develop Hybrid App?",
+        "choices": [
+          "React Native",
+          "All of above",
+          "NativeScript",
+          "Flutter"
+        ],
+        "key": [
+          3
+        ],
+        "note": "Bộ 3 đánh dấu Flutter. Bộ 2 chọn All of above cho câu tương tự."
+      },
+      {
+        "id": "q33",
+        "number": 33,
+        "prompt": "What is the value of sum after executing this loop:",
+        "choices": [
+          "17",
+          "18",
+          "20",
+          "The code does not compile."
+        ],
+        "key": [
+          3
+        ],
+        "code": "for( int i = 0 ; sum = 0; i < 10 ; i + = 3 )\n       sum + = i;",
+        "note": "File ghi đáp án 20, nhưng đoạn mã trong file sai cú pháp. Nếu viết vòng lặp như câu tương đương ở các bộ khác, tổng là 18."
+      },
+      {
+        "id": "q34",
+        "number": 34,
+        "prompt": "What is a socket?",
+        "choices": [
+          "A socket is one endpoint of a two-way communication link between two programs running on the network.",
+          "A socket is a client program that runs on a computer on the internet.",
+          "A socket is a server program that runs on a computer on the internet.",
+          "Socket provides a number of services for clients to connect to and use."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q35",
+        "number": 35,
+        "prompt": "Choose the 1 item below that is not typically listed as a major component of object oriented languages:",
+        "choices": [
+          "Inheritance",
+          "Abstraction",
+          "Polymorphism",
+          "Encapsulation"
+        ],
+        "key": null,
+        "note": "Cả bốn lựa chọn đều thường được dạy là các trụ cột của lập trình hướng đối tượng. Câu này dùng để tự đối chiếu. File đánh dấu Abstraction."
+      },
+      {
+        "id": "q36",
+        "number": 36,
+        "prompt": "When is written communication more appropriate than face-to-face communication?",
+        "choices": [
+          "When you want to avoid talking to someone.",
+          "When you want to ask a lot of questions.",
+          "When you want to quickly get a reply on a problem.",
+          "When you want to present a complex idea."
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q37",
+        "number": 37,
+        "prompt": "What will the following code print when compiled and run?",
+        "choices": [
+          "null",
+          "bbb",
+          "It will not compile.",
+          "It will throw an IndexOutOfBoundsException at run time.",
+          "It will throw a NullPointerException at run time."
+        ],
+        "key": [
+          3
+        ],
+        "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ArrayList<String> arr = new ArrayList<>();\n        arr.add(\"aaa\");\n        arr.add(\"bbb\");\n        System.out.println(arr.get(arr.size()));\n    }\n}",
+        "note": "Danh sách có 2 phần tử, với chỉ số hợp lệ 0 và 1. arr.get(arr.size()) truy cập chỉ số 2. Các lựa chọn được đối chiếu với bộ 2."
+      },
+      {
+        "id": "q38",
+        "number": 38,
+        "prompt": "Amazon EC2 provides the following feature:",
+        "choices": [
+          "Virtual computing environments, known as instances",
+          "Provide only one type of operating system for the server",
+          "Provide only one type of database management system for the server",
+          "Provide only one physical hard drive per instance"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q39",
+        "number": 39,
+        "prompt": "A ____________ maps the work of a project, as described in the WBS(Work Breakdown Structure), to the people responsible for performing the work.",
+        "choices": [
+          "Responsibility assignment matrix",
+          "Resource histogram",
+          "Work definition and assignment process",
+          "Project organizational chart"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q40",
+        "number": 40,
+        "prompt": "What does Cross-platform mobile development mean?",
+        "choices": [
+          "Hybrid mobile app development",
+          "The creation of software applications that are compatible with multiple mobile operating systems",
+          "Progressive web apps",
+          "Rapid mobile app development"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q41",
+        "number": 41,
+        "prompt": "How many ways to access Amazon EC2?",
+        "choices": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q42",
+        "number": 42,
+        "prompt": "What kind of relationship should be used to model the connection between an interface and a class?",
+        "choices": [
+          "Association",
+          "Realization",
+          "Generalization",
+          "Dependency"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q43",
+        "number": 43,
+        "prompt": "What is the difference between thread and Task?",
+        "choices": [
+          "A thread is the flow of execution, from beginning to end, of a task. Task is an object that represents some work that needs to be done.",
+          "In a program there must be at least one task, but there may be no threads (in the classical programming model).",
+          "At a time, a thread can execute many tasks.",
+          "Thread is not allowed to access the shared data of other threads in the same process."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q44",
+        "number": 44,
+        "prompt": "It's likely that the process model of preference for most software teams as we move into the 21st century will be.",
+        "choices": [
+          "Spiral models",
+          "Formal models",
+          "Linear sequential models",
+          "Agile, incremental models"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q45",
+        "number": 45,
+        "prompt": "What conditions does the Client - Server model satisfy?",
+        "choices": [
+          "A server can serve multiple clients. The connection to each client is handled by one thread",
+          "A server only serves the request of a client.",
+          "A client can serve multiple Servers. The connection to each server is handled by one thread",
+          "A client only serves the request of a server."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q46",
+        "number": 46,
+        "prompt": "If a project is halfway completed, its schedule performance index is 110 percent, and its cost performance index is 95 percent, how is it progressing?",
+        "choices": [
+          "It is ahead of schedule and over budget.",
+          "It is behind schedule and under budget.",
+          "It is behind schedule and over budget",
+          "It is ahead of schedule and under budget."
+        ],
+        "key": [
+          0
+        ],
+        "note": "SPI = 1,10 nên dự án đi trước tiến độ. CPI = 0,95 nên chi phí đang vượt ngân sách. File đánh dấu under budget."
+      },
+      {
+        "id": "q47",
+        "number": 47,
+        "prompt": "RDS is a service provided by...",
+        "choices": [
+          "IBM",
+          "Google",
+          "Microsoft",
+          "AWS"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q48",
+        "number": 48,
+        "prompt": "What will the following code print as written?",
+        "choices": [
+          "It prints super and two.",
+          "It prints one, super and two.",
+          "It prints two and super.",
+          "The code does not compile."
+        ],
+        "key": [
+          3
+        ],
+        "code": "class BaseClass{ \nstatic {\n  }\n }\nSystem.out.print (\"super \");\nclass Class1{\n static {\n}\nSystem.out.print (\"one \");\n}\n class Class2 extends BaseClass{\nstatic {\nSystem.out.print (\"two \");\n  }  }\npublic class Main{  public static void main (String[] args) {\nClass1 cls1 = null;\nClass2 cls2 = new Class2 ();\n}  }",
+        "note": "Trong file, lệnh System.out.print nằm ngoài khối hợp lệ. Câu tương tự trong bộ 2 có cấu trúc đúng và in super rồi two."
+      }
+    ]
+  },
+  {
+    "id": "bo-4",
+    "name": "[4] 47 CÂU PRETEST.pdf",
+    "number": 4,
+    "source": "https://drive.google.com/file/d/1xDeEpqgEybVseVbX6fAY9Qz70u2us63H/view",
+    "questions": [
+      {
+        "id": "q01",
+        "number": 1,
+        "prompt": "Which of the items listed below is not one of the software engineering layers?",
+        "choices": [
+          "Manufacturing",
+          "Tools",
+          "Methods",
+          "Process"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q02",
+        "number": 2,
+        "prompt": "A servlet is a Java class that extends the:",
+        "choices": [
+          "HttpGenericServlet class",
+          "HttpServletRequest class",
+          "Servlet class",
+          "HttpServlet class"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q03",
+        "number": 3,
+        "prompt": "Usability questionnaires are most meaningful to the interface designers when completed by",
+        "choices": [
+          "customers",
+          "experienced programmers",
+          "product users",
+          "project managers"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q04",
+        "number": 4,
+        "prompt": "Enter your email address in the Cc - Carbon Copy section for what?",
+        "choices": [
+          "Send a copy of the email to the recipient, not allowing other recipients to see this recipient's email address",
+          "Send a copy of the email to the recipient, allowing all other recipients to see this recipient's email address",
+          "Copy the mail onto carbon paper for archiving"
+        ],
+        "key": [
+          1
+        ],
+        "note": "Cc hiển thị địa chỉ người nhận cho các người nhận khác. File đánh dấu A, mô tả của Bcc."
+      },
+      {
+        "id": "q05",
+        "number": 5,
+        "prompt": "To achieve consensus on decisions in a group, the group leader needs?",
+        "choices": [
+          "Everyone should be involved in the decision-making process",
+          "Each person gives an opinion or the pros and cons of a goal-based decision, needing to reach a certain consensus.",
+          "Decide for yourself in the direction you think is right"
+        ],
+        "key": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "q06",
+        "number": 6,
+        "prompt": "What is the Flutter framework?",
+        "choices": [
+          "Web Framework",
+          "Javascript Framework",
+          "Programming Language",
+          "Mobile UI Framework"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q07",
+        "number": 7,
+        "prompt": "To organize elements into groups, we use",
+        "choices": [
+          "Package",
+          "Component",
+          "Class and interface",
+          "Class"
+        ],
+        "key": [
+          0
+        ],
+        "note": "PDF chỉ ghi đáp án Package. Các lựa chọn còn lại được lấy từ câu tương ứng ở bộ 1."
+      },
+      {
+        "id": "q08",
+        "number": 8,
+        "prompt": "What is wrong with this sequence of code?",
+        "choices": [
+          "Nothing is wrong",
+          "A variable must be declared before it can be used",
+          "\"Total\" is a reserved word",
+          "Runtime error"
+        ],
+        "key": [
+          1
+        ],
+        "code": "total = 100;\nint total;"
+      },
+      {
+        "id": "q09",
+        "number": 9,
+        "prompt": "Choose the correct HTML element to define important text.",
+        "choices": [
+          "<a>",
+          "<i>",
+          "<b>",
+          "<h1>"
+        ],
+        "key": [
+          2
+        ],
+        "note": "Đề gốc chọn <b> trong các lựa chọn có sẵn. Trong HTML, <strong> mới biểu thị tầm quan trọng về ngữ nghĩa."
+      },
+      {
+        "id": "q10",
+        "number": 10,
+        "prompt": "Which of the following mindsets will always help you be more successful in your communication?",
+        "choices": [
+          "Always see what I can learn from others and how I will communicate to be better.",
+          "Let's simplify the problem",
+          "Always look at others with a positive eye",
+          "See what other people do wrong so that I can avoid it."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q11",
+        "number": 11,
+        "prompt": "S3 in AWS is…",
+        "choices": [
+          "Serialization Storage Service",
+          "Simple Storage Service",
+          "Shortly Storage Service",
+          "Super Storage Service"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q12",
+        "number": 12,
+        "prompt": "Inheritance is also known as:",
+        "choices": [
+          "Stereotyping",
+          "Association",
+          "Polymorphism",
+          "Generalization"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q13",
+        "number": 13,
+        "prompt": "Where in an HTML document is the correct place to refer to an external style sheet?",
+        "choices": [
+          "In the <head> section",
+          "In the <body> section",
+          "Any where",
+          "At the end of the document"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q14",
+        "number": 14,
+        "prompt": "If you are the leader of the group, which of the following can resolve conflicts in the group",
+        "choices": [
+          "Ask a more reputable person to find out the cause and find a solution",
+          "All is correct",
+          "Be willing to admit fault if you are the one at fault.",
+          "Meet the members directly to ask for the reason."
+        ],
+        "key": [
+          2
+        ],
+        "note": "PDF chọn cách xử lý khi mình có lỗi. Bộ 1 chọn All is correct cho câu tương tự."
+      },
+      {
+        "id": "q15",
+        "number": 15,
+        "prompt": "Which of the following are advantages of using LOC (lines of code) as a size- oriented metric?",
+        "choices": [
+          "LOC is easily computed.",
+          "LOC can be computed before a design is completed.",
+          "LOC is a language-dependent measure.",
+          "LOC is a language-independent measure."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q16",
+        "number": 16,
+        "prompt": "____________ is a network diagramming technique used to predict total project duration.",
+        "choices": [
+          "Critical path method",
+          "A Gantt chart",
+          "PERT",
+          "Crashing"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q17",
+        "number": 17,
+        "prompt": "Which of the following processes in Time Management that outputs includes an activity list, activity attributes, a milestone list, and project management plan updates?",
+        "choices": [
+          "planning schedule management",
+          "activity sequencing",
+          "Estimating activity resources",
+          "defining activities"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q18",
+        "number": 18,
+        "prompt": "Which of the following guidelines should you follow to ensure successful communication?",
+        "choices": [
+          "Just thank your listeners when they ask questions.",
+          "Observe and listen to see if people are paying attention to the information you present.",
+          "Presented in a dignified manner.",
+          "Presented in a friendly manner."
+        ],
+        "key": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "q19",
+        "number": 19,
+        "prompt": "What is Amazon S3?",
+        "choices": [
+          "It is an object storage service that offers industry-leading scalability, data availability, security, and performance.",
+          "It is a storage hard drive provided by AWS.",
+          "It is an object storage service that does not allow for industry-leading scalability, data availability, security, and performance.",
+          "It is a storage hard drive that offers industry-leading scalability, data availability, security, and performance."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q20",
+        "number": 20,
+        "prompt": "In general, you should use the Post method instead of the Get method when",
+        "choices": [
+          "When you're transferring 4 KB or less of data",
+          "The request writes data to the server",
+          "You want users to be able to include parameters in their bookmarks",
+          "The request reads data from the server"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q21",
+        "number": 21,
+        "prompt": "Which of the following is not one of the requirement classifications used in Quality Function Deployment (QFD)?",
+        "choices": [
+          "expected",
+          "exciting",
+          "mandatory",
+          "normal"
+        ],
+        "key": [
+          2
+        ],
+        "note": "Theo cách phân loại trong tài liệu kỹ nghệ phần mềm, ba nhóm là normal, expected và exciting. PDF đánh dấu exciting."
+      },
+      {
+        "id": "q22",
+        "number": 22,
+        "prompt": "If x is an integer, the expression (x > 0) ? 1 : ((x == 0) ? 0 : -1)",
+        "choices": [
+          "Has the value 1 if x is greater than 0",
+          "Has the value 0 if x is equal to 0",
+          "All of the above",
+          "Has the value -1 if x is less than 0"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q23",
+        "number": 23,
+        "prompt": "Data encapsulation means",
+        "choices": [
+          "Putting all the data inside the program code",
+          "Archiving data to a file so it can later be read back in",
+          "Storing an object's data in its instance variables with access through its methods",
+          "Putting some information in a time capsule and burying it in your backyard"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q24",
+        "number": 24,
+        "prompt": "Which HTML attribute is used to define inline styles?",
+        "choices": [
+          "class",
+          "styles",
+          "id",
+          "style"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q25",
+        "number": 25,
+        "prompt": "When everyone criticizes you, what is your reaction?",
+        "choices": [
+          "All are correct",
+          "Feeling very angry, because you hate being looked down on the most",
+          "Unmoved, you know what's right, no one can change your mind",
+          "The expression on your face is very happy because, thanks to them, you know what your flaws are"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q26",
+        "number": 26,
+        "prompt": "In your opinion, what is the sitting position that shows you are a professional listener?",
+        "choices": [
+          "Eyes looking straight, hands on the table",
+          "Eyes looking straight, body leaning forward",
+          "Eyes looking straight, back against the chair, legs crossed",
+          "Eyes looking straight, body facing forward, hands resting on the table, head nodding according to the story"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q27",
+        "number": 27,
+        "prompt": "What is wrong with this code?",
+        "choices": [
+          "You can't declare and initialize a variable in the same line of code",
+          "The value of j is not initialized",
+          "Nothing is wrong",
+          "You can't initialize the variable i to 100"
+        ],
+        "key": [
+          1
+        ],
+        "code": "int i, j, sum;\ni= 100;\nsum = i + j;"
+      },
+      {
+        "id": "q28",
+        "number": 28,
+        "prompt": "Socket Programming: What are the major differences between UDP and TCP protocols?",
+        "choices": [
+          "TCP is best for speed-demanding applications; UDP is best for applications that require reliability.",
+          "TCP ensures that data arrives exactly as it was sent; UDP does not guarantee data transfer, and packets may be lost.",
+          "TCP is faster than UDP, because TCP has good control over error checking of data streams, tracking data packets.",
+          "UDP is faster than TCP because UDP does not provide error checking and does not control the flow of data."
+        ],
+        "key": [
+          1
+        ],
+        "note": "PDF không đánh dấu đáp án. TCP cung cấp cơ chế truyền tin cậy và có thứ tự. UDP không bảo đảm gói tin đến nơi."
+      },
+      {
+        "id": "q29",
+        "number": 29,
+        "prompt": "The cyclomatic complexity metric provides the designer with information regarding the number of",
+        "choices": [
+          "statements in the program",
+          "errors in the program",
+          "Independent logic paths in the program",
+          "cycles in the program"
+        ],
+        "key": [
+          2
+        ]
+      },
+      {
+        "id": "q30",
+        "number": 30,
+        "prompt": "What is the value of the sum after executing this loop?",
+        "choices": [
+          "17",
+          "18",
+          "20",
+          "9"
+        ],
+        "key": [
+          1
+        ],
+        "code": "for (int i = 0, sum = 0; i < 10; i += 3)\n    sum += i;",
+        "note": "Các giá trị i lần lượt là 0, 3, 6, 9. Tổng là 18. Đoạn mã được đối chiếu với câu tương ứng ở bộ 2."
+      },
+      {
+        "id": "q31",
+        "number": 31,
+        "prompt": "Which framework to use to develop a Hybrid App?",
+        "choices": [
+          "React Native",
+          "All of above",
+          "NativeScript",
+          "Flutter"
+        ],
+        "key": [
+          3
+        ],
+        "note": "PDF đánh dấu Flutter. Bộ 2 chọn All of above cho câu tương tự."
+      },
+      {
+        "id": "q32",
+        "number": 32,
+        "prompt": "What is the value of the sum after executing this loop?",
+        "choices": [
+          "17",
+          "18",
+          "20",
+          "The code does not compile."
+        ],
+        "key": [
+          3
+        ],
+        "code": "for( int i = 0 ; sum = 0; i < 10 ; i + = 3 )\nsum + = i;",
+        "note": "File ghi đáp án 20, nhưng đoạn mã trong file sai cú pháp. Nếu viết vòng lặp như câu tương đương ở các bộ khác, tổng là 18."
+      },
+      {
+        "id": "q33",
+        "number": 33,
+        "prompt": "What is a socket?",
+        "choices": [
+          "A socket is one endpoint of a two-way communication link between two programs running on the network.",
+          "A socket is a client program that runs on a computer on the Internet.",
+          "A socket is a server program that runs on a computer on the Internet.",
+          "Socket provides a number of services for clients to connect to and use."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q34",
+        "number": 34,
+        "prompt": "Choose the 1 item below that is not typically listed as a major component of object-oriented languages:",
+        "choices": [
+          "Inheritance",
+          "Abstraction",
+          "Polymorphism",
+          "Encapsulation"
+        ],
+        "key": null,
+        "note": "Cả bốn lựa chọn đều thường được dạy là các trụ cột của lập trình hướng đối tượng. Câu này dùng để tự đối chiếu."
+      },
+      {
+        "id": "q35",
+        "number": 35,
+        "prompt": "When is written communication more appropriate than face-to-face communication?",
+        "choices": [
+          "When you want to avoid talking to someone.",
+          "When you want to ask a lot of questions.",
+          "When you want to quickly get a reply on a problem.",
+          "When you want to present a complex idea."
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q36",
+        "number": 36,
+        "prompt": "What will the following code print when compiled and run?",
+        "choices": [
+          "null",
+          "bbb",
+          "It will not compile.",
+          "It will throw an IndexOutOfBoundsException at run time.",
+          "It will throw a NullPointerException at run time."
+        ],
+        "key": [
+          3
+        ],
+        "code": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ArrayList<String> arr = new ArrayList<>();\n        arr.add(\"aaa\");\n        arr.add(\"bbb\");\n        System.out.println(arr.get(arr.size()));\n    }\n}",
+        "note": "Danh sách có 2 phần tử, với chỉ số hợp lệ 0 và 1. arr.get(arr.size()) truy cập chỉ số 2. Các lựa chọn được đối chiếu với bộ 2."
+      },
+      {
+        "id": "q37",
+        "number": 37,
+        "prompt": "Amazon EC2 provides the following features:",
+        "choices": [
+          "Virtual computing environments, known as instances",
+          "Provide only one type of operating system for the server",
+          "Provide only one type of database management system for the server",
+          "Provide only one physical hard drive per instance"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q38",
+        "number": 38,
+        "prompt": "A ____________ maps the work of a project, as described in the WBS, to the people responsible for performing the work.",
+        "choices": [
+          "Responsibility assignment matrix",
+          "Resource histogram",
+          "Work definition and assignment process",
+          "Project organizational chart"
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q39",
+        "number": 39,
+        "prompt": "What does Cross-platform mobile development mean?",
+        "choices": [
+          "Hybrid mobile app development",
+          "The creation of software applications that are compatible with multiple mobile operating systems",
+          "Progressive web apps",
+          "Rapid mobile app development"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q40",
+        "number": 40,
+        "prompt": "How many ways to access Amazon EC2?",
+        "choices": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q41",
+        "number": 41,
+        "prompt": "What kind of relationship should be used to model the connection between an interface and a class?",
+        "choices": [
+          "Association",
+          "Realization",
+          "Generalization",
+          "Dependency"
+        ],
+        "key": [
+          1
+        ]
+      },
+      {
+        "id": "q42",
+        "number": 42,
+        "prompt": "What is the difference between a thread and a Task?",
+        "choices": [
+          "A thread is the flow of execution, from beginning to end, of a task. A task is an object that represents some work that needs to be done.",
+          "In a program, there must be at least one task, but there may be no threads (in the classical programming model).",
+          "At a time, a thread can execute many tasks.",
+          "A thread is not allowed to access the shared data of other threads in the same process."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q43",
+        "number": 43,
+        "prompt": "It's likely that the process model of preference for most software teams as we move into the 21st century, will be",
+        "choices": [
+          "Spiral models",
+          "Formal models",
+          "Linear sequential models",
+          "Agile, incremental models"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q44",
+        "number": 44,
+        "prompt": "What conditions does the Client-Server model satisfy?",
+        "choices": [
+          "A server can serve multiple clients. The connection to each client is handled by one thread.",
+          "A server only serves the request of a client.",
+          "A client can serve multiple Servers. The connection to each server is handled by one thread.",
+          "A client only serves the request of a server."
+        ],
+        "key": [
+          0
+        ]
+      },
+      {
+        "id": "q45",
+        "number": 45,
+        "prompt": "If a project is halfway completed, its schedule performance index is 110 percent, and its cost performance index is 95 percent, how is it progressing?",
+        "choices": [
+          "It is ahead of schedule and over budget.",
+          "It is behind schedule and under budget.",
+          "It is behind schedule and over budget",
+          "It is ahead of schedule and under budget."
+        ],
+        "key": [
+          0
+        ],
+        "note": "SPI = 1,10 nên dự án đi trước tiến độ. CPI = 0,95 nên chi phí đang vượt ngân sách. PDF đánh dấu under budget."
+      },
+      {
+        "id": "q46",
+        "number": 46,
+        "prompt": "RDS is a service provided by…",
+        "choices": [
+          "IBM",
+          "Google",
+          "Microsoft",
+          "AWS"
+        ],
+        "key": [
+          3
+        ]
+      },
+      {
+        "id": "q47",
+        "number": 47,
+        "prompt": "What will the following code print as written?",
+        "choices": [
+          "It prints super and two.",
+          "It prints one, super and two.",
+          "It prints two and super.",
+          "The code does not compile."
+        ],
+        "key": [
+          3
+        ],
+        "code": "class BaseClass{ static { } }\nSystem.out.print (\"super \");\nclass Class1 {\nstatic { }\nSystem.out.print (\"one \");\n}\nclass Class2 extends BaseClass {\nstatic { System.out.print (\"two \"); }\n}\npublic class Main{\npublic static void main (String[] args) {\nClass1 cls1 = null;\nClass2 cls2 = new Class2 ();\n}\n}",
+        "note": "Trong PDF, lệnh System.out.print nằm ngoài khối hợp lệ. Câu tương tự trong bộ 2 có cấu trúc đúng và in super rồi two."
+      }
+    ]
+  }
+]
