@@ -12,24 +12,23 @@ export function readProgress() {
   }
 }
 
-export function saveAttempt(progress, categoryId, questionId, picks, correct) {
+export function saveAttempts(progress, categoryId, results) {
+  if (results.size === 0) return progress;
+
   const stored = readProgress();
   const base = progress.canSave && stored.canSave ? stored.records : progress.records;
-  const category = base[categoryId] ?? {};
-  const previous = category[questionId];
-  const records = {
-    ...base,
-    [categoryId]: {
-      ...category,
-      [questionId]: {
-        attempts: (previous?.attempts ?? 0) + 1,
-        wrongAttempts: (previous?.wrongAttempts ?? 0) + Number(correct === false),
-        needsReview: correct === false,
-        picks,
-        correct,
-      },
-    },
-  };
+  const category = {...base[categoryId]};
+  for (const [questionId, {picks, correct}] of results) {
+    const previous = category[questionId];
+    category[questionId] = {
+      attempts: (previous?.attempts ?? 0) + 1,
+      wrongAttempts: (previous?.wrongAttempts ?? 0) + Number(correct === false),
+      needsReview: correct === false,
+      picks,
+      correct,
+    };
+  }
+  const records = {...base, [categoryId]: category};
 
   try {
     localStorage.setItem(progressKey, JSON.stringify(records));
@@ -57,17 +56,62 @@ export function createSession(category, mode, records, startOver = false) {
   const resumeIndex = review || startOver
     ? 0
     : questions.findIndex(({id}) => !history[id]?.attempts);
+  const draft = startOver ? null : readDraft(category.id, mode);
+  const draftIndex = questions.findIndex(({id}) => id === draft?.questionId);
+  const answers = new Map();
+
+  for (const question of questions) {
+    const picks = draft?.answers?.[question.id];
+    if (Array.isArray(picks)) {
+      answers.set(question.id, picks.filter(index => Number.isInteger(index) && index >= 0 && index < question.choices.length));
+    }
+  }
 
   return {
     questions,
-    index: Math.max(0, resumeIndex),
-    checked: new Map(),
-    finished: questions.length === 0,
+    index: draftIndex >= 0 ? draftIndex : Math.max(0, resumeIndex),
+    answers,
+    results: questions.length === 0 ? new Map() : null,
   };
 }
 
-export function gradeAnswer(question, picks) {
-  if (question.key === null) return null;
-  return picks.length === question.key.length && question.key.every(index => picks.includes(index));
+function draftKey(categoryId, mode) {
+  return `pretest-study-draft-v1/${mode}/${categoryId}`;
+}
+
+function readDraft(categoryId, mode) {
+  try {
+    return JSON.parse(localStorage.getItem(draftKey(categoryId, mode)));
+  } catch {
+    return null;
+  }
+}
+
+export function saveDraft(categoryId, mode, session) {
+  try {
+    const key = draftKey(categoryId, mode);
+    if (session.results === null) {
+      localStorage.setItem(key, JSON.stringify({
+        questionId: session.questions[session.index].id,
+        answers: Object.fromEntries(session.answers),
+      }));
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // The current session can still continue in memory.
+  }
+}
+
+export function gradeSession({questions, answers}) {
+  const results = new Map();
+  for (const question of questions) {
+    const picks = answers.get(question.id);
+    if (!picks || (question.key !== null && picks.length === 0)) continue;
+    const correct = question.key === null ? null
+      : picks.length === question.key.length && question.key.every(index => picks.includes(index));
+    results.set(question.id, {picks, correct});
+  }
+  return results;
 }
 

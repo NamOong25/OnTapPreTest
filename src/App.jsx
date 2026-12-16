@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import bank from './questions.json';
-import {categoryCounts, createSession, gradeAnswer, progressKey, readProgress, saveAttempt} from './study.js';
+import {categoryCounts, createSession, gradeSession, progressKey, readProgress, saveAttempts, saveDraft} from './study.js';
 
 const driveFolder = 'https://drive.google.com/drive/folders/1sDri7X9VX97Chp6vuSS6oSjr16JF4a8N';
 const categoryById = new Map(bank.map(category => [category.id, category]));
@@ -125,8 +125,8 @@ function Catalog({page, counts, seen, wrong}) {
           <p className="eyebrow">Ôn tập theo danh mục</p>
           <h1 id="review-title" tabIndex={-1}>Sổ câu sai</h1>
           <p>{wrong
-            ? `Bạn có ${wrong} câu cần ôn. Khi bạn trả lời đúng, câu đó sẽ tự rời danh sách cần ôn.`
-            : 'Bạn chưa có câu nào cần ôn. Khi bạn trả lời sai, câu hỏi sẽ xuất hiện trong bộ đề tương ứng.'}</p>
+            ? `Bạn có ${wrong} câu cần ôn. Những câu bạn làm đúng sẽ rời danh sách sau khi nộp bài.`
+            : 'Bạn chưa có câu nào cần ôn. Câu trả lời sai sẽ xuất hiện theo bộ đề sau khi bạn nộp bài.'}</p>
         </header>
         <DeckCards counts={counts} reviewOnly />
       </section>
@@ -174,53 +174,32 @@ function Catalog({page, counts, seen, wrong}) {
   );
 }
 
-function Feedback({question, result, elementRef}) {
-  if (result.correct === null) {
-    return <div tabIndex={-1} ref={elementRef} className="feedback neutral"><b>Tự đối chiếu</b><p>{question.note}</p></div>;
-  }
-  const letters = question.key.map(key => String.fromCharCode(65 + key)).join(', ');
-  return (
-    <div tabIndex={-1} ref={elementRef} className={result.correct ? 'feedback' : 'feedback error'}>
-      <b>{result.correct ? 'Chính xác!' : 'Chưa đúng. Câu này đã được ghi vào sổ câu sai.'}</b>
-      <p>Đáp án {letters}.</p>
-      {question.note && <p>{question.note}</p>}
-    </div>
-  );
+function choiceLetter(index) {
+  return String.fromCharCode(65 + index);
 }
 
-function Quiz({session, onCheck, onNavigate}) {
-  const {index, questions, checked} = session;
+function Quiz({session, onPick, onNavigate}) {
+  const {index, questions, answers} = session;
   const question = questions[index];
-  const result = checked.get(question.id);
-  const [picks, setPicks] = useState([]);
+  const picks = answers.get(question.id) ?? [];
   const heading = useRef(null);
-  const feedback = useRef(null);
   const multi = (question.key?.length ?? 0) > 1;
   const isLast = index === questions.length - 1;
   const hint = question.key === null
-    ? 'Câu tự ôn. Xem ghi chú để đối chiếu.'
+    ? 'Câu tự ôn. Ghi chú sẽ hiện sau khi nộp bài.'
     : multi ? 'Có thể chọn nhiều đáp án.' : 'Chọn một đáp án.';
+  const nextLabel = picks.length > 0 || question.key === null ? 'Câu tiếp theo' : 'Bỏ qua';
 
   useEffect(() => {
     heading.current?.focus({preventScroll: true});
   }, []);
 
-  useEffect(() => {
-    if (result) feedback.current?.focus();
-  }, [result]);
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    if (result || (question.key && picks.length === 0)) return;
-    onCheck(question, picks);
-  }
-
-  function toggleChoice(index, selected) {
-    if (multi) {
-      setPicks(values => selected ? [...values, index] : values.filter(value => value !== index));
-    } else {
-      setPicks([index]);
+  function toggleChoice(optionIndex, selected) {
+    if (!multi) {
+      onPick(question.id, [optionIndex]);
+      return;
     }
+    onPick(question.id, selected ? [...picks, optionIndex] : picks.filter(value => value !== optionIndex));
   }
 
   return (
@@ -229,55 +208,79 @@ function Quiz({session, onCheck, onNavigate}) {
         <div className="progress-head"><strong>Câu {index + 1} / {questions.length}</strong><span>Câu {question.number} trong tài liệu</span></div>
         <ProgressBar value={index + 1} maximum={questions.length} label="Vị trí câu hỏi" />
       </div>
-      <form className="quiz" onSubmit={handleSubmit}>
+      <form className="quiz" onSubmit={event => {
+        event.preventDefault();
+        onNavigate(1);
+      }}>
         <h2 id="question-title" ref={heading} tabIndex={-1}>{question.prompt}</h2>
         {question.code && <pre><code>{question.code}</code></pre>}
         <p className="hint" id="answer-hint">{hint}</p>
         <fieldset aria-labelledby="question-title" aria-describedby="answer-hint">
-          {question.choices.map((choice, optionIndex) => {
-            const chosen = (result?.picks ?? picks).includes(optionIndex);
-            const expected = result && question.key?.includes(optionIndex);
-            const status = expected ? 'is-correct' : result && chosen && question.key ? 'is-incorrect' : '';
-            return (
-              <label key={optionIndex} className={`answer ${status}`.trim()}>
-                <input name="answer" type={multi ? 'checkbox' : 'radio'} value={optionIndex}
-                  checked={chosen} disabled={Boolean(result)} onChange={event => toggleChoice(optionIndex, event.target.checked)} />
-                <span className="letter" aria-hidden="true">{String.fromCharCode(65 + optionIndex)}</span>
-                <span>{choice}{expected && <span className="sr-only"> (đáp án đúng)</span>}</span>
-              </label>
-            );
-          })}
+          {question.choices.map((choice, optionIndex) => (
+            <label key={optionIndex} className="answer">
+              <input name="answer" type={multi ? 'checkbox' : 'radio'} value={optionIndex}
+                checked={picks.includes(optionIndex)} onChange={event => toggleChoice(optionIndex, event.target.checked)} />
+              <span className="letter" aria-hidden="true">{choiceLetter(optionIndex)}</span>
+              <span>{choice}</span>
+            </label>
+          ))}
         </fieldset>
-        {result && <Feedback question={question} result={result} elementRef={feedback} />}
         <div className="quiz-actions">
           <button type="button" className="button outline" onClick={() => onNavigate(-1)} disabled={index === 0}>Câu trước</button>
-          <div className="right">
-            {result ? (
-              <button type="button" className="button primary" onClick={() => onNavigate(1)}>
-                {isLast ? 'Xem kết quả' : 'Câu tiếp theo'}
-              </button>
-            ) : (
-              <>
-                <button type="button" className="button outline" onClick={() => onNavigate(1)}>
-                  {isLast ? 'Kết thúc lượt' : 'Bỏ qua'}
-                </button>
-                <button type="submit" className="button primary" disabled={question.key !== null && picks.length === 0}>
-                  {question.key === null ? 'Xem ghi chú' : 'Kiểm tra đáp án'}
-                </button>
-              </>
-            )}
-          </div>
+          <button type="submit" className="button primary">{isLast ? 'Nộp bài' : nextLabel}</button>
         </div>
       </form>
     </>
   );
 }
 
+function AnswerReview({questions, results}) {
+  return (
+    <section aria-labelledby="answer-review-title" className="answer-review">
+      <h2 id="answer-review-title">Xem lại đáp án</h2>
+      {questions.map(question => {
+        const result = results.get(question.id);
+        const selected = result?.picks ?? [];
+        const status = question.key === null ? 'Tự ôn'
+          : !result ? 'Bỏ trống' : result.correct ? 'Đúng' : 'Sai';
+        return (
+          <details className="quiz review-question" key={question.id}>
+            <summary>
+              <span>Câu {question.number}</span>
+              <span className={result?.correct === false ? 'pill needs' : 'pill'}>{status}</span>
+            </summary>
+            <h3>{question.prompt}</h3>
+            {question.code && <pre><code>{question.code}</code></pre>}
+            <ul className="review-choices">
+              {question.choices.map((choice, index) => {
+                const expected = question.key?.includes(index);
+                const chosen = selected.includes(index);
+                const className = expected ? 'is-correct' : chosen && question.key ? 'is-incorrect' : '';
+                return (
+                  <li className={`answer ${className}`.trim()} key={index}>
+                    <span className="letter">{choiceLetter(index)}</span>
+                    <span>
+                      {choice}
+                      {expected && <small className="review-choice-label">Đáp án đúng</small>}
+                      {chosen && <small className="review-choice-label">Bạn đã chọn</small>}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            {question.note && <p className="feedback neutral">{question.note}</p>}
+          </details>
+        );
+      })}
+    </section>
+  );
+}
+
 function Summary({session, category, review, wrong, onRestart}) {
-  const results = [...session.checked.values()];
+  const results = [...session.results.values()];
   const graded = results.filter(({correct}) => correct !== null).length;
   const correct = results.filter(({correct}) => correct === true).length;
-  const title = results.length || !review ? 'Kết quả lượt luyện' : 'Chưa có câu sai trong bộ này';
+  const title = session.questions.length ? 'Kết quả lượt luyện' : 'Chưa có câu sai trong bộ này';
   const resultHeading = useRef(null);
 
   useEffect(() => {
@@ -285,58 +288,76 @@ function Summary({session, category, review, wrong, onRestart}) {
   }, []);
 
   return (
-    <section className="summary">
-      <span className="pill">{deckName(category)}</span>
-      <h1 ref={resultHeading} tabIndex={-1}>{title}</h1>
-      {results.length ? (
-        <p>
-          Đã xem {results.length} câu trong lượt này.
-          {graded > 0 && ` Trả lời đúng ${correct} / ${graded} câu được chấm.`}
-          {wrong > 0 ? ` Còn ${wrong} câu cần ôn lại trong bộ đề.` : ' Hiện bộ đề này không còn câu cần ôn.'}
-        </p>
-      ) : (
-        <p>{review ? 'Các câu trả lời sai sẽ xuất hiện ở đây sau khi bạn làm bài.' : 'Bạn chưa nộp đáp án cho câu nào trong lượt này.'}</p>
-      )}
-      <div className="summary-actions">
-        <a className="button primary" href={review ? '#cau-sai' : '#bo-de'}>{review ? 'Về sổ câu sai' : 'Về danh mục'}</a>
-        {wrong > 0 && (review
-          ? <button className="button warn" onClick={onRestart}>Ôn {wrong} câu sai</button>
-          : <ReviewLink category={category} wrong={wrong} />)}
-        {review
-          ? <a className="button outline" href={`#luyen/${category.id}`}>Luyện cả bộ đề</a>
-          : <button className="button outline" onClick={onRestart}>Làm lại bộ đề</button>}
-      </div>
-    </section>
+    <>
+      <section className="summary">
+        <span className="pill">{deckName(category)}</span>
+        <h1 ref={resultHeading} tabIndex={-1}>{title}</h1>
+        {session.questions.length > 0 ? (
+          <p>
+            {graded > 0 ? `Bạn trả lời đúng ${correct} / ${graded} câu đã làm.` : 'Bạn chưa trả lời câu nào được chấm trong lượt này.'}
+            {wrong > 0 ? ` Còn ${wrong} câu cần ôn lại trong bộ đề.` : ' Hiện bộ đề này không còn câu cần ôn.'}
+          </p>
+        ) : (
+          <p>Các câu trả lời sai sẽ xuất hiện ở đây sau khi bạn nộp bài.</p>
+        )}
+        <div className="summary-actions">
+          <a className="button primary" href={review ? '#cau-sai' : '#bo-de'}>{review ? 'Về sổ câu sai' : 'Về danh mục'}</a>
+          {wrong > 0 && (review
+            ? <button className="button warn" onClick={onRestart}>Ôn {wrong} câu sai</button>
+            : <ReviewLink category={category} wrong={wrong} />)}
+          {review
+            ? <a className="button outline" href={`#luyen/${category.id}`}>Luyện cả bộ đề</a>
+            : <button className="button outline" onClick={onRestart}>Làm lại bộ đề</button>}
+        </div>
+      </section>
+      {session.questions.length > 0 && <AnswerReview questions={session.questions} results={session.results} />}
+    </>
   );
 }
 
-function Study({category, mode, records, wrong, onAttempt}) {
+function Study({category, mode, records, wrong, onSubmit}) {
   const review = mode === 'on';
   const [session, setSession] = useState(() => createSession(category, mode, records));
 
-  function check(question, picks) {
-    const correct = gradeAnswer(question, picks);
-    const checked = new Map(session.checked);
-    checked.set(question.id, {picks, correct});
-    setSession({...session, checked});
-    onAttempt(category.id, question.id, picks, correct);
+  function updateSession(next) {
+    setSession(next);
+    saveDraft(category.id, mode, next);
+  }
+
+  function pick(questionId, picks) {
+    const answers = new Map(session.answers);
+    answers.set(questionId, picks);
+    updateSession({...session, answers});
   }
 
   function navigate(direction) {
     const index = session.index + direction;
     if (index < 0) return;
-    setSession(index === session.questions.length ? {...session, finished: true} : {...session, index});
+
+    const answers = new Map(session.answers);
+    const current = session.questions[session.index];
+    if (direction > 0 && current.key === null && !answers.has(current.id)) {
+      answers.set(current.id, []);
+    }
+
+    if (index === session.questions.length) {
+      const results = gradeSession({questions: session.questions, answers});
+      onSubmit(category.id, results);
+      updateSession({...session, answers, results});
+    } else {
+      updateSession({...session, answers, index});
+    }
     window.scrollTo(0, 0);
   }
 
   function restart() {
-    setSession(createSession(category, mode, records, true));
+    updateSession(createSession(category, mode, records, true));
     window.scrollTo(0, 0);
   }
 
   return (
     <div className="study">
-      {session.finished ? (
+      {session.results ? (
         <Summary session={session} category={category} review={review} wrong={wrong} onRestart={restart} />
       ) : (
         <>
@@ -344,10 +365,11 @@ function Study({category, mode, records, wrong, onAttempt}) {
             <div>
               <span className={review ? 'pill needs' : 'pill'}>{review ? 'Ôn câu sai' : 'Luyện tập'}</span>
               <h1 tabIndex={-1}>{deckName(category)}</h1><p>{category.name}</p>
+              <p>Đáp án sẽ hiện sau khi bạn nộp bài.</p>
             </div>
             <a className="button outline" href={review ? '#cau-sai' : '#bo-de'}>{review ? 'Sổ câu sai' : 'Danh mục'}</a>
           </header>
-          <Quiz key={session.questions[session.index].id} session={session} onCheck={check} onNavigate={navigate} />
+          <Quiz key={session.questions[session.index].id} session={session} onPick={pick} onNavigate={navigate} />
         </>
       )}
     </div>
@@ -387,8 +409,8 @@ export default function App() {
     if (!category) main.current?.querySelector('h1')?.focus({preventScroll: true});
   }, [page, category]);
 
-  function record(categoryId, questionId, picks, correct) {
-    setProgress(saveAttempt(progress, categoryId, questionId, picks, correct));
+  function record(categoryId, results) {
+    setProgress(saveAttempts(progress, categoryId, results));
   }
 
   return (
@@ -404,7 +426,7 @@ export default function App() {
         )}
         {category ? (
           <Study key={`${mode}/${category.id}`} category={category} mode={mode} records={progress.records}
-            wrong={counts[category.id].wrong} onAttempt={record} />
+            wrong={counts[category.id].wrong} onSubmit={record} />
         ) : (
           <Catalog page={page} counts={counts} seen={seen} wrong={wrong} />
         )}
