@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import bank from './questions.json';
-import {categoryCounts, createSession, gradeSession, progressKey, readProgress, saveAttempts, saveDraft} from './study.js';
+import {categoryCounts, createSession, gradeSession, progressKey, readProgress, saveAttempts, saveDraft, selectAnswer} from './study.js';
 
 const driveFolder = 'https://drive.google.com/drive/folders/1sDri7X9VX97Chp6vuSS6oSjr16JF4a8N';
 const categoryById = new Map(bank.map(category => [category.id, category]));
@@ -178,6 +178,36 @@ function choiceLetter(index) {
   return String.fromCharCode(65 + index);
 }
 
+function hasAnswer(question, answers) {
+  const picks = answers.get(question.id);
+  return picks !== undefined && (picks.length > 0 || question.key === null);
+}
+
+function QuestionNavigator({session, onJump}) {
+  const {questions, index, answers} = session;
+  const answeredCount = questions.filter(question => hasAnswer(question, answers)).length;
+
+  return (
+    <nav className="question-navigator" aria-labelledby="question-navigator-title">
+      <h2 id="question-navigator-title">Danh sách câu hỏi</h2>
+      <p>Đã làm {answeredCount} / {questions.length} câu</p>
+      <div className="question-grid">
+        {questions.map((question, position) => {
+          const answered = hasAnswer(question, answers);
+          return (
+            <button key={question.id} type="button" className={answered ? 'question-number answered' : 'question-number'}
+              aria-current={position === index ? 'step' : undefined}
+              aria-label={`Câu ${position + 1}, ${answered ? 'đã làm' : 'chưa làm'}`}
+              onClick={() => onJump(position)}>
+              {position + 1}
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
 function Quiz({session, onPick, onNavigate}) {
   const {index, questions, answers} = session;
   const question = questions[index];
@@ -187,7 +217,7 @@ function Quiz({session, onPick, onNavigate}) {
   const isLast = index === questions.length - 1;
   const hint = question.key === null
     ? 'Câu tự ôn. Ghi chú sẽ hiện sau khi nộp bài.'
-    : multi ? 'Có thể chọn nhiều đáp án.' : 'Chọn một đáp án.';
+    : multi ? `Chọn ${question.key.length} đáp án.` : 'Chọn một đáp án.';
   const nextLabel = picks.length > 0 || question.key === null ? 'Câu tiếp theo' : 'Bỏ qua';
 
   useEffect(() => {
@@ -196,10 +226,10 @@ function Quiz({session, onPick, onNavigate}) {
 
   function toggleChoice(optionIndex, selected) {
     if (!multi) {
-      onPick(question.id, [optionIndex]);
+      onPick([optionIndex], selected);
       return;
     }
-    onPick(question.id, selected ? [...picks, optionIndex] : picks.filter(value => value !== optionIndex));
+    onPick(selected ? [...picks, optionIndex] : picks.filter(value => value !== optionIndex), selected);
   }
 
   return (
@@ -324,10 +354,16 @@ function Study({category, mode, records, wrong, onSubmit}) {
     saveDraft(category.id, mode, next);
   }
 
-  function pick(questionId, picks) {
-    const answers = new Map(session.answers);
-    answers.set(questionId, picks);
-    updateSession({...session, answers});
+  function pick(picks, selected) {
+    const next = selectAnswer(session, picks, selected);
+    updateSession(next);
+    if (next.index !== session.index) window.scrollTo(0, 0);
+  }
+
+  function jump(index) {
+    if (index === session.index) return;
+    updateSession({...session, index});
+    window.scrollTo(0, 0);
   }
 
   function navigate(direction) {
@@ -356,7 +392,7 @@ function Study({category, mode, records, wrong, onSubmit}) {
   }
 
   return (
-    <div className="study">
+    <div className={session.results ? 'study' : 'study active-study'}>
       {session.results ? (
         <Summary session={session} category={category} review={review} wrong={wrong} onRestart={restart} />
       ) : (
@@ -369,7 +405,12 @@ function Study({category, mode, records, wrong, onSubmit}) {
             </div>
             <a className="button outline" href={review ? '#cau-sai' : '#bo-de'}>{review ? 'Sổ câu sai' : 'Danh mục'}</a>
           </header>
-          <Quiz key={session.questions[session.index].id} session={session} onPick={pick} onNavigate={navigate} />
+          <div className="study-workspace">
+            <div className="study-question">
+              <Quiz key={session.questions[session.index].id} session={session} onPick={pick} onNavigate={navigate} />
+            </div>
+            <QuestionNavigator session={session} onJump={jump} />
+          </div>
         </>
       )}
     </div>

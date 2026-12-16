@@ -103,6 +103,17 @@ export function saveDraft(categoryId, mode, session) {
   }
 }
 
+export function selectAnswer(session, picks, selected) {
+  const {questions, index} = session;
+  const question = questions[index];
+  const answers = new Map(session.answers);
+  answers.set(question.id, picks);
+
+  const requiredChoices = question.key?.length ?? 1;
+  const advance = selected && picks.length === requiredChoices && index < questions.length - 1;
+  return {...session, answers, index: advance ? index + 1 : index};
+}
+
 export function gradeSession({questions, answers}) {
   const results = new Map();
   for (const question of questions) {
