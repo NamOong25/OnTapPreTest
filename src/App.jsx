@@ -318,7 +318,7 @@ function ReviewQuestion({question, result, answerKeyOnly}) {
       : !result ? 'Bỏ trống' : result.correct ? 'Đúng' : 'Sai';
 
   return (
-    <details className="quiz review-question">
+    <details className="quiz review-question" open={answerKeyOnly}>
       <summary>
         <span>Câu {question.number}</span>
         <span className={result?.correct === false ? 'pill needs' : 'pill'}>{status}</span>
@@ -404,7 +404,7 @@ function AnswerKeys({category}) {
   return (
     <section aria-labelledby="answer-keys-title">
       <header className="section-head">
-        <div><h1 id="answer-keys-title" tabIndex={-1}>Đáp án bộ đề</h1><p>Chọn bộ đề để tra đáp án và mở từng câu để xem chi tiết.</p></div>
+        <div><h1 id="answer-keys-title" tabIndex={-1}>Đáp án bộ đề</h1><p>Chọn bộ đề để xem toàn bộ câu hỏi, lựa chọn và đáp án đúng.</p></div>
       </header>
       <div className="cards">
         {bank.map(deck => (
