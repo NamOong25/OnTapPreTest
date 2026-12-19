@@ -1,5 +1,44 @@
+import bank from './questions.json' with {type: 'json'};
+
 export const progressKey = 'pretest-study-progress-v2';
 const legacyProgressKey = 'pretest-study-progress-v1';
+const correctedQuestions = bank.flatMap(deck => deck.questions
+  .filter(question => question.previousKey)
+  .map(question => ({categoryId: deck.id, question})));
+
+function gradePicks(question, picks) {
+  if (question.key === null) return null;
+  return picks.length === question.key.length && question.key.every(index => picks.includes(index));
+}
+
+function regradeCorrections(records, history) {
+  for (const {categoryId, question} of correctedQuestions) {
+    let wrongAttemptChange = 0;
+    let hasHistory = false;
+
+    for (const submission of history) {
+      if (submission?.categoryId !== categoryId) continue;
+      const result = submission.results?.[question.id];
+      if (!Array.isArray(result?.picks)) continue;
+
+      hasHistory = true;
+      const correct = gradePicks(question, result.picks);
+      wrongAttemptChange += Number(correct === false) - Number(result.correct === false);
+      result.correct = correct;
+    }
+
+    const record = records[categoryId]?.[question.id];
+    if (!Array.isArray(record?.picks)) continue;
+
+    const correct = gradePicks(question, record.picks);
+    if (!hasHistory) {
+      wrongAttemptChange = Number(correct === false) - Number(record.correct === false);
+    }
+    record.wrongAttempts = Math.max(0, (record.wrongAttempts ?? 0) + wrongAttemptChange);
+    record.correct = correct;
+    record.needsReview = correct === false;
+  }
+}
 
 export function readProgress() {
   try {
@@ -7,11 +46,10 @@ export function readProgress() {
     const saved = stored === null
       ? {records: JSON.parse(localStorage.getItem(legacyProgressKey) ?? '{}')}
       : JSON.parse(stored);
-    return {
-      records: saved?.records && typeof saved.records === 'object' && !Array.isArray(saved.records) ? saved.records : {},
-      history: Array.isArray(saved?.history) ? saved.history : [],
-      canSave: true,
-    };
+    const records = saved?.records && typeof saved.records === 'object' && !Array.isArray(saved.records) ? saved.records : {};
+    const history = Array.isArray(saved?.history) ? saved.history : [];
+    regradeCorrections(records, history);
+    return {records, history, canSave: true};
   } catch {
     return {records: {}, history: [], canSave: false};
   }
@@ -133,8 +171,7 @@ export function gradeSession({questions, answers}) {
   for (const question of questions) {
     const picks = answers.get(question.id);
     if (!picks || (question.key !== null && picks.length === 0)) continue;
-    const correct = question.key === null ? null
-      : picks.length === question.key.length && question.key.every(index => picks.includes(index));
+    const correct = gradePicks(question, picks);
     results.set(question.id, {picks, correct});
   }
   return results;
