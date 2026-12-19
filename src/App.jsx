@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import bank from './questions.json';
 import translations from './translations.vi.json';
-import {categoryCounts, createSession, gradeSession, progressKey, readProgress, saveAttempts, saveDraft, selectAnswer} from './study.js';
+import {categoryCounts, createSession, gradeSession, progressKey, readProgress, saveDraft, saveSubmission, selectAnswer} from './study.js';
 
 const driveFolder = 'https://drive.google.com/drive/folders/1sDri7X9VX97Chp6vuSS6oSjr16JF4a8N';
 const categoryById = new Map(bank.map(category => [category.id, category]));
@@ -10,15 +10,19 @@ const navigation = [
   {id: 'tong-quan', label: 'Tổng quan', icon: '⌂'},
   {id: 'bo-de', label: 'Bộ đề', icon: '▤'},
   {id: 'cau-sai', label: 'Câu sai', icon: '↻'},
+  {id: 'lich-su', label: 'Lịch sử làm bài', icon: '◷'},
+  {id: 'dap-an', label: 'Đáp án bộ đề', icon: '✓'},
 ];
 
 function readRoute() {
   const hash = window.location.hash.slice(1);
-  const [mode, categoryId, extra] = hash.split('/');
-  const category = categoryById.get(categoryId);
+  const [mode, id, extra] = hash.split('/');
+  const category = categoryById.get(id);
   if ((mode === 'luyen' || mode === 'on') && category && extra === undefined) {
     return {page: mode === 'on' ? 'cau-sai' : 'bo-de', mode, category};
   }
+  if (mode === 'dap-an' && category && extra === undefined) return {page: 'dap-an', category};
+  if (mode === 'lich-su' && id && extra === undefined) return {page: 'lich-su', submissionId: id};
   return {page: navigation.some(({id}) => id === hash) ? hash : 'tong-quan'};
 }
 
@@ -59,7 +63,7 @@ function Sidebar({page, category, wrong}) {
         <p className="side-title">Tài liệu</p>
         {bank.map(deck => (
           <a key={deck.id} className="side-category" href={`#luyen/${deck.id}`}
-            aria-current={category?.id === deck.id ? 'page' : undefined}>
+            aria-current={page !== 'dap-an' && category?.id === deck.id ? 'page' : undefined}>
             <Icon>▤</Icon>{deckName(deck)} <span className="muted">{deck.questions.length} câu</span>
           </a>
         ))}
@@ -298,17 +302,20 @@ function Quiz({session, onPick, onNavigate}) {
 function AnswerReview({questions, results}) {
   return (
     <section aria-labelledby="answer-review-title" className="answer-review">
-      <h2 id="answer-review-title">Xem lại đáp án</h2>
-      {questions.map(question => <ReviewQuestion key={question.id} question={question} result={results.get(question.id)} />)}
+      <h2 id="answer-review-title">{results ? 'Xem lại đáp án' : 'Toàn bộ đáp án'}</h2>
+      {questions.map(question => (
+        <ReviewQuestion key={question.id} question={question} result={results?.get(question.id)} answerKeyOnly={!results} />
+      ))}
     </section>
   );
 }
 
-function ReviewQuestion({question, result}) {
+function ReviewQuestion({question, result, answerKeyOnly}) {
   const [showTranslation, setShowTranslation] = useState(false);
   const selected = result?.picks ?? [];
   const status = question.key === null ? 'Tự ôn'
-    : !result ? 'Bỏ trống' : result.correct ? 'Đúng' : 'Sai';
+    : answerKeyOnly ? `Đáp án ${question.key.map(choiceLetter).join(', ')}`
+      : !result ? 'Bỏ trống' : result.correct ? 'Đúng' : 'Sai';
 
   return (
     <details className="quiz review-question">
@@ -367,6 +374,7 @@ function Summary({session, category, review, wrong, onRestart}) {
         )}
         <div className="summary-actions">
           <a className="button primary" href={review ? '#cau-sai' : '#bo-de'}>{review ? 'Về sổ câu sai' : 'Về danh mục'}</a>
+          {session.questions.length > 0 && <a className="button outline" href="#lich-su">Lịch sử làm bài</a>}
           {wrong > 0 && (review
             ? <button className="button warn" onClick={onRestart}>Ôn {wrong} câu sai</button>
             : <ReviewLink category={category} wrong={wrong} />)}
@@ -377,6 +385,103 @@ function Summary({session, category, review, wrong, onRestart}) {
       </section>
       {session.questions.length > 0 && <AnswerReview questions={session.questions} results={session.results} />}
     </>
+  );
+}
+
+function AnswerKeys({category}) {
+  if (category) {
+    return (
+      <div className="study">
+        <header className="study-head">
+          <div><h1 tabIndex={-1}>{deckName(category)}</h1><p>{category.name}</p></div>
+          <a className="button outline" href="#dap-an">Chọn bộ đề</a>
+        </header>
+        <AnswerReview questions={category.questions} />
+      </div>
+    );
+  }
+
+  return (
+    <section aria-labelledby="answer-keys-title">
+      <header className="section-head">
+        <div><h1 id="answer-keys-title" tabIndex={-1}>Đáp án bộ đề</h1><p>Chọn bộ đề để tra đáp án và mở từng câu để xem chi tiết.</p></div>
+      </header>
+      <div className="cards">
+        {bank.map(deck => (
+          <article className="card" key={deck.id}>
+            <div className="card-top">
+              <span className="tile"><Icon>✓</Icon></span>
+              <div><h3>{deckName(deck)}</h3><p>{deck.name} · {deck.questions.length} câu</p></div>
+            </div>
+            <a className="button primary" href={`#dap-an/${deck.id}`} aria-label={`Xem đáp án bộ đề ${deck.number}`}>Xem toàn bộ đáp án</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const submissionDate = new Intl.DateTimeFormat('vi-VN', {dateStyle: 'short', timeStyle: 'short'});
+
+function SubmissionStats({submission}) {
+  const results = Object.values(submission.results);
+  const correct = results.filter(result => result.correct === true).length;
+  const wrong = results.filter(result => result.correct === false).length;
+  const selfReview = results.length - correct - wrong;
+  const skipped = submission.questionIds.length - results.length;
+
+  return <p>{correct} đúng · {wrong} sai · {skipped} bỏ trống{selfReview > 0 && ` · ${selfReview} tự ôn`}</p>;
+}
+
+function StudyHistory({history, submissionId}) {
+  const submission = history.find(item => item.id === submissionId);
+  const category = categoryById.get(submission?.categoryId);
+  if (submission && category) {
+    const included = new Set(submission.questionIds);
+    const questions = category.questions.filter(question => included.has(question.id));
+    const results = new Map(Object.entries(submission.results));
+
+    return (
+      <div className="study">
+        <section className="summary">
+          <span className="pill">{submission.mode === 'on' ? 'Ôn câu sai' : 'Luyện tập'}</span>
+          <h1 tabIndex={-1}>Kết quả {deckName(category).toLowerCase()}</h1>
+          <time dateTime={submission.submittedAt}>{submissionDate.format(new Date(submission.submittedAt))}</time>
+          <SubmissionStats submission={submission} />
+          <a className="button outline" href="#lich-su">Về lịch sử làm bài</a>
+        </section>
+        <AnswerReview questions={questions} results={results} />
+      </div>
+    );
+  }
+
+  const entries = history.filter(item => categoryById.has(item.categoryId));
+  return (
+    <section className="study" aria-labelledby="history-title">
+      <header className="section-head"><h1 id="history-title" tabIndex={-1}>Lịch sử làm bài</h1></header>
+      {submissionId && <p className="card history-notice">Lượt làm bài này không có trên trình duyệt này.</p>}
+      {entries.length === 0 ? (
+        <p className="card">Các lượt làm bài và ôn câu sai sẽ xuất hiện ở đây sau khi bạn nộp.</p>
+      ) : (
+        <ol className="history-list">
+          {entries.map(entry => {
+            const deck = categoryById.get(entry.categoryId);
+            const date = submissionDate.format(new Date(entry.submittedAt));
+            return (
+              <li className="card history-entry" key={entry.id}>
+                <div>
+                  <h2>{deckName(deck)}</h2>
+                  <p>{entry.mode === 'on' ? 'Ôn câu sai' : 'Luyện tập'} · <time dateTime={entry.submittedAt}>{date}</time></p>
+                  <SubmissionStats submission={entry} />
+                </div>
+                <a className="button outline" href={`#lich-su/${entry.id}`}
+                  aria-label={`Xem kết quả ${deckName(deck)} lúc ${date}`}>Xem kết quả</a>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </section>
   );
 }
 
@@ -413,7 +518,7 @@ function Study({category, mode, records, wrong, onSubmit}) {
 
     if (index === session.questions.length) {
       const results = gradeSession({questions: session.questions, answers});
-      onSubmit(category.id, results);
+      onSubmit(category.id, mode, {questions: session.questions, results});
       updateSession({...session, answers, results});
     } else {
       updateSession({...session, answers, index});
@@ -456,7 +561,7 @@ export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [progress, setProgress] = useState(readProgress);
   const main = useRef(null);
-  const {page, mode, category} = route;
+  const {page, mode, category, submissionId} = route;
   const counts = Object.fromEntries(bank.map(deck => [deck.id, categoryCounts(deck, progress.records)]));
   const seen = Object.values(counts).reduce((total, count) => total + count.seen, 0);
   const wrong = Object.values(counts).reduce((total, count) => total + count.wrong, 0);
@@ -482,11 +587,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!category) main.current?.querySelector('h1')?.focus({preventScroll: true});
-  }, [page, category]);
+    if (!mode) main.current?.querySelector('h1')?.focus({preventScroll: true});
+  }, [page, mode, category, submissionId]);
 
-  function record(categoryId, results) {
-    setProgress(saveAttempts(progress, categoryId, results));
+  function record(categoryId, studyMode, submission) {
+    setProgress(saveSubmission(progress, categoryId, studyMode, submission));
+  }
+
+  let content;
+  if (mode) {
+    content = <Study key={`${mode}/${category.id}`} category={category} mode={mode} records={progress.records}
+      wrong={counts[category.id].wrong} onSubmit={record} />;
+  } else if (page === 'lich-su') {
+    content = <StudyHistory key={submissionId ?? 'list'} history={progress.history} submissionId={submissionId} />;
+  } else if (page === 'dap-an') {
+    content = <AnswerKeys key={category?.id ?? 'list'} category={category} />;
+  } else {
+    content = <Catalog page={page} counts={counts} seen={seen} wrong={wrong} />;
   }
 
   return (
@@ -500,12 +617,7 @@ export default function App() {
         {!progress.canSave && (
           <p className="storage-alert" role="status">Trình duyệt đang chặn lưu dữ liệu. Tiến độ sẽ chỉ tồn tại khi trang còn mở.</p>
         )}
-        {category ? (
-          <Study key={`${mode}/${category.id}`} category={category} mode={mode} records={progress.records}
-            wrong={counts[category.id].wrong} onSubmit={record} />
-        ) : (
-          <Catalog page={page} counts={counts} seen={seen} wrong={wrong} />
-        )}
+        {content}
       </main>
     </div>
   );

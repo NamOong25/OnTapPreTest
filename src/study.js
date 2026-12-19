@@ -1,23 +1,26 @@
-export const progressKey = 'pretest-study-progress-v1';
+export const progressKey = 'pretest-study-progress-v2';
+const legacyProgressKey = 'pretest-study-progress-v1';
 
 export function readProgress() {
   try {
-    const stored = JSON.parse(localStorage.getItem(progressKey) ?? '{}');
+    const stored = localStorage.getItem(progressKey);
+    const saved = stored === null
+      ? {records: JSON.parse(localStorage.getItem(legacyProgressKey) ?? '{}')}
+      : JSON.parse(stored);
     return {
-      records: stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {},
+      records: saved?.records && typeof saved.records === 'object' && !Array.isArray(saved.records) ? saved.records : {},
+      history: Array.isArray(saved?.history) ? saved.history : [],
       canSave: true,
     };
   } catch {
-    return {records: {}, canSave: false};
+    return {records: {}, history: [], canSave: false};
   }
 }
 
-export function saveAttempts(progress, categoryId, results) {
-  if (results.size === 0) return progress;
-
+export function saveSubmission(progress, categoryId, mode, {questions, results}) {
   const stored = readProgress();
-  const base = progress.canSave && stored.canSave ? stored.records : progress.records;
-  const category = {...base[categoryId]};
+  const base = progress.canSave && stored.canSave ? stored : progress;
+  const category = {...base.records[categoryId]};
   for (const [questionId, {picks, correct}] of results) {
     const previous = category[questionId];
     category[questionId] = {
@@ -28,13 +31,24 @@ export function saveAttempts(progress, categoryId, results) {
       correct,
     };
   }
-  const records = {...base, [categoryId]: category};
+  const submission = {
+    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`,
+    categoryId,
+    mode,
+    submittedAt: new Date().toISOString(),
+    questionIds: questions.map(question => question.id),
+    results: Object.fromEntries(results),
+  };
+  const saved = {
+    records: {...base.records, [categoryId]: category},
+    history: [submission, ...base.history],
+  };
 
   try {
-    localStorage.setItem(progressKey, JSON.stringify(records));
-    return {records, canSave: true};
+    localStorage.setItem(progressKey, JSON.stringify(saved));
+    return {...saved, canSave: true};
   } catch {
-    return {records, canSave: false};
+    return {...saved, canSave: false};
   }
 }
 
