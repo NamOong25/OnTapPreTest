@@ -108,6 +108,11 @@ h1,h2,h3{line-height:1.24}
 .study-progress{margin:10px 0 20px}
 .quiz,.summary{background:white;border:1px solid var(--border);border-radius:20px;padding:clamp(17px,3.5vw,30px);margin-bottom:16px}
 .quiz h2,.summary h1{font-size:clamp(1.17rem,3vw,1.55rem);letter-spacing:-.029em;overflow-wrap:anywhere}
+.question-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.question-heading :is(h2,h3){min-width:0;margin:0}
+.translation-toggle{flex-shrink:0;min-height:34px;padding:6px 10px}
+.translation-text{display:block;margin-top:4px;color:var(--muted);font-size:.84rem;line-height:1.45}
+.question-text>.translation-text{margin-top:8px;padding:10px 12px;border-radius:8px;background:#edf5ef;color:#284f42;font-size:.95rem}
 .quiz .hint{font-size:.83rem;color:var(--muted);margin:7px 0 14px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #dce7df;background:#f5f8f5;color:#244740;padding:13px 14px;border-radius:10px;font-family:Consolas,monospace;font-size:.89rem;tab-size:4;overflow:auto}
 fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
@@ -128,7 +133,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
 .review-question{padding:14px 17px;margin:8px 0}
 .review-question summary{cursor:pointer;font-weight:700}
 .review-question summary .pill{float:right}
-.review-question h3{margin:12px 0;font-size:1rem;overflow-wrap:anywhere}
+.review-question .question-text{margin:12px 0}
+.review-question h3{font-size:1rem;overflow-wrap:anywhere}
 .review-choices{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .review-choices .answer{grid-template-columns:auto minmax(0,1fr);cursor:default}
 .review-choice-label{display:inline-block;margin-left:8px;font-weight:700;color:var(--muted)}

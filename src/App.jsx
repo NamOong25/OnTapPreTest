@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import bank from './questions.json';
+import translations from './translations.vi.json';
 import {categoryCounts, createSession, gradeSession, progressKey, readProgress, saveAttempts, saveDraft, selectAnswer} from './study.js';
 
 const driveFolder = 'https://drive.google.com/drive/folders/1sDri7X9VX97Chp6vuSS6oSjr16JF4a8N';
@@ -208,10 +209,39 @@ function QuestionNavigator({session, onJump}) {
   );
 }
 
+function TranslationText({original, translated}) {
+  if (typeof translated !== 'string' || translated === original) return null;
+  return <span className="translation-text" lang="vi">{translated}</span>;
+}
+
+function QuestionHeading({question, as: Heading = 'h2', id, headingRef, showTranslation, onToggle}) {
+  return (
+    <div className="question-text">
+      <div className="question-heading">
+        <Heading id={id} ref={headingRef} tabIndex={headingRef ? -1 : undefined} lang="en">{question.prompt}</Heading>
+        <button type="button" className="button outline translation-toggle" aria-expanded={showTranslation} onClick={onToggle}>
+          {showTranslation ? 'Ẩn bản dịch' : 'Dịch'}
+        </button>
+      </div>
+      {showTranslation && <TranslationText original={question.prompt} translated={translations.prompts[question.prompt]} />}
+    </div>
+  );
+}
+
+function ChoiceText({choice, showTranslation}) {
+  return (
+    <>
+      <span lang="en">{choice}</span>
+      {showTranslation && <TranslationText original={choice} translated={translations.choices[choice]} />}
+    </>
+  );
+}
+
 function Quiz({session, onPick, onNavigate}) {
   const {index, questions, answers} = session;
   const question = questions[index];
   const picks = answers.get(question.id) ?? [];
+  const [showTranslation, setShowTranslation] = useState(false);
   const heading = useRef(null);
   const multi = (question.key?.length ?? 0) > 1;
   const isLast = index === questions.length - 1;
@@ -242,7 +272,8 @@ function Quiz({session, onPick, onNavigate}) {
         event.preventDefault();
         onNavigate(1);
       }}>
-        <h2 id="question-title" ref={heading} tabIndex={-1}>{question.prompt}</h2>
+        <QuestionHeading question={question} id="question-title" headingRef={heading}
+          showTranslation={showTranslation} onToggle={() => setShowTranslation(visible => !visible)} />
         {question.code && <pre><code>{question.code}</code></pre>}
         <p className="hint" id="answer-hint">{hint}</p>
         <fieldset aria-labelledby="question-title" aria-describedby="answer-hint">
@@ -251,7 +282,7 @@ function Quiz({session, onPick, onNavigate}) {
               <input name="answer" type={multi ? 'checkbox' : 'radio'} value={optionIndex}
                 checked={picks.includes(optionIndex)} onChange={event => toggleChoice(optionIndex, event.target.checked)} />
               <span className="letter" aria-hidden="true">{choiceLetter(optionIndex)}</span>
-              <span>{choice}</span>
+              <span><ChoiceText choice={choice} showTranslation={showTranslation} /></span>
             </label>
           ))}
         </fieldset>
@@ -268,41 +299,45 @@ function AnswerReview({questions, results}) {
   return (
     <section aria-labelledby="answer-review-title" className="answer-review">
       <h2 id="answer-review-title">Xem lại đáp án</h2>
-      {questions.map(question => {
-        const result = results.get(question.id);
-        const selected = result?.picks ?? [];
-        const status = question.key === null ? 'Tự ôn'
-          : !result ? 'Bỏ trống' : result.correct ? 'Đúng' : 'Sai';
-        return (
-          <details className="quiz review-question" key={question.id}>
-            <summary>
-              <span>Câu {question.number}</span>
-              <span className={result?.correct === false ? 'pill needs' : 'pill'}>{status}</span>
-            </summary>
-            <h3>{question.prompt}</h3>
-            {question.code && <pre><code>{question.code}</code></pre>}
-            <ul className="review-choices">
-              {question.choices.map((choice, index) => {
-                const expected = question.key?.includes(index);
-                const chosen = selected.includes(index);
-                const className = expected ? 'is-correct' : chosen && question.key ? 'is-incorrect' : '';
-                return (
-                  <li className={`answer ${className}`.trim()} key={index}>
-                    <span className="letter">{choiceLetter(index)}</span>
-                    <span>
-                      {choice}
-                      {expected && <small className="review-choice-label">Đáp án đúng</small>}
-                      {chosen && <small className="review-choice-label">Bạn đã chọn</small>}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            {question.note && <p className="feedback neutral">{question.note}</p>}
-          </details>
-        );
-      })}
+      {questions.map(question => <ReviewQuestion key={question.id} question={question} result={results.get(question.id)} />)}
     </section>
+  );
+}
+
+function ReviewQuestion({question, result}) {
+  const [showTranslation, setShowTranslation] = useState(false);
+  const selected = result?.picks ?? [];
+  const status = question.key === null ? 'Tự ôn'
+    : !result ? 'Bỏ trống' : result.correct ? 'Đúng' : 'Sai';
+
+  return (
+    <details className="quiz review-question">
+      <summary>
+        <span>Câu {question.number}</span>
+        <span className={result?.correct === false ? 'pill needs' : 'pill'}>{status}</span>
+      </summary>
+      <QuestionHeading question={question} as="h3" showTranslation={showTranslation}
+        onToggle={() => setShowTranslation(visible => !visible)} />
+      {question.code && <pre><code>{question.code}</code></pre>}
+      <ul className="review-choices">
+        {question.choices.map((choice, index) => {
+          const expected = question.key?.includes(index);
+          const chosen = selected.includes(index);
+          const className = expected ? 'is-correct' : chosen && question.key ? 'is-incorrect' : '';
+          return (
+            <li className={`answer ${className}`.trim()} key={index}>
+              <span className="letter">{choiceLetter(index)}</span>
+              <span>
+                <ChoiceText choice={choice} showTranslation={showTranslation} />
+                {expected && <small className="review-choice-label">Đáp án đúng</small>}
+                {chosen && <small className="review-choice-label">Bạn đã chọn</small>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {question.note && <p className="feedback neutral">{question.note}</p>}
+    </details>
   );
 }
 
